@@ -1,0 +1,43 @@
+year,segment,revenue_eur_m,data_status,yoy_growth
+2024,Fashion & Leather Goods,41060,reported,
+2024,Other Activities,504,reported,
+2024,Perfumes & Cosmetics,8418,reported,
+2024,Selective Retailing,18262,reported,
+2024,Watches & Jewelry,10577,reported,
+2024,Wines & Spirits,5862,reported,
+2025,Fashion & Leather Goods,37770,reported,-0.0801266439357
+2025,Other Activities,671,reported,0.331349206349
+2025,Perfumes & Cosmetics,8174,reported,-0.0289855072464
+2025,Selective Retailing,18348,reported,0.00470923228562
+2025,Watches & Jewelry,10486,reported,-0.00860357379219
+2025,Wines & Spirits,5358,reported,-0.085977482088
+2026,Fashion & Leather Goods,36636.9,illustrative_forecast,-0.03
+2026,Other Activities,704.55,illustrative_forecast,0.05
+2026,Perfumes & Cosmetics,8174,illustrative_forecast,0
+2026,Selective Retailing,18714.96,illustrative_forecast,0.02
+2026,Watches & Jewelry,11010.3,illustrative_forecast,0.05
+2026,Wines & Spirits,5465.16,illustrative_forecast,0.02
+2027,Fashion & Leather Goods,37736.007,illustrative_forecast,0.03
+2027,Other Activities,725.6865,illustrative_forecast,0.03
+2027,Perfumes & Cosmetics,8500.96,illustrative_forecast,0.04
+2027,Selective Retailing,19837.8576,illustrative_forecast,0.06
+2027,Watches & Jewelry,11670.918,illustrative_forecast,0.06
+2027,Wines & Spirits,5629.1148,illustrative_forecast,0.03
+2028,Fashion & Leather Goods,39622.80735,illustrative_forecast,0.05
+2028,Other Activities,747.457095,illustrative_forecast,0.03
+2028,Perfumes & Cosmetics,8926.008,illustrative_forecast,0.05
+2028,Selective Retailing,21028.129056,illustrative_forecast,0.06
+2028,Watches & Jewelry,12371.17308,illustrative_forecast,0.06
+2028,Wines & Spirits,5854.279392,illustrative_forecast,0.04
+2029,Fashion & Leather Goods,41603.9477175,illustrative_forecast,0.05
+2029,Other Activities,769.88080785,illustrative_forecast,0.03
+2029,Perfumes & Cosmetics,9372.3084,illustrative_forecast,0.05
+2029,Selective Retailing,22079.5355088,illustrative_forecast,0.05
+2029,Watches & Jewelry,12989.731734,illustrative_forecast,0.05
+2029,Wines & Spirits,6088.45056768,illustrative_forecast,0.04
+2030,Fashion & Leather Goods,43268.1056262,illustrative_forecast,0.04
+2030,Other Activities,792.977232086,illustrative_forecast,0.03
+2030,Perfumes & Cosmetics,9747.200736,illustrative_forecast,0.04
+2030,Selective Retailing,23183.5122842,illustrative_forecast,0.05
+2030,Watches & Jewelry,13639.2183207,illustrative_forecast,0.05
+2030,Wines & Spirits,6271.10408471,illustrative_forecast,0.03

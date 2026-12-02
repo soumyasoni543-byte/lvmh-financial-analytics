@@ -1,0 +1,170 @@
+check,actual,expected,passed
+Official source comparison: 2023 Revenue,86153.0,86153.0,True
+Official source comparison: 2023 Cost of sales (reported as a positive cost here),26876.0,26876.0,True
+Official source comparison: 2023 Gross profit (official label: gross margin),59277.0,59277.0,True
+Official source comparison: 2023 Profit from recurring operations,22802.0,22802.0,True
+Official source comparison: 2023 Net profit before minority interests,15952.0,15952.0,True
+"Official source comparison: 2023 Net profit, Group share",15174.0,15174.0,True
+Official source comparison: 2023 Operating free cash flow,8104.0,8104.0,True
+Official source comparison: 2023 Net financial debt,10746.0,10746.0,True
+Official source comparison: 2023 Equity,62701.0,62701.0,True
+Official source comparison: 2024 Revenue,84683.0,84683.0,True
+Official source comparison: 2024 Cost of sales (reported as a positive cost here),27918.0,27918.0,True
+Official source comparison: 2024 Gross profit (official label: gross margin),56765.0,56765.0,True
+Official source comparison: 2024 Profit from recurring operations,19571.0,19571.0,True
+Official source comparison: 2024 Net profit before minority interests,12958.0,12958.0,True
+"Official source comparison: 2024 Net profit, Group share",12550.0,12550.0,True
+Official source comparison: 2024 Operating free cash flow,10478.0,10478.0,True
+Official source comparison: 2024 Net financial debt,9228.0,9228.0,True
+Official source comparison: 2024 Equity,69287.0,69287.0,True
+Official source comparison: 2025 Revenue,80807.0,80807.0,True
+Official source comparison: 2025 Cost of sales (reported as a positive cost here),27279.0,27279.0,True
+Official source comparison: 2025 Gross profit (official label: gross margin),53528.0,53528.0,True
+Official source comparison: 2025 Profit from recurring operations,17755.0,17755.0,True
+Official source comparison: 2025 Net profit before minority interests,11222.0,11222.0,True
+"Official source comparison: 2025 Net profit, Group share",10878.0,10878.0,True
+Official source comparison: 2025 Operating free cash flow,11333.0,11333.0,True
+Official source comparison: 2025 Net financial debt,6857.0,6857.0,True
+Official source comparison: 2025 Equity,68949.0,68949.0,True
+Official source comparison: 2024 Segment revenue: Wines & Spirits,5862.0,5862.0,True
+Official source comparison: 2024 Segment revenue: Fashion & Leather Goods,41060.0,41060.0,True
+Official source comparison: 2024 Segment revenue: Perfumes & Cosmetics,8418.0,8418.0,True
+Official source comparison: 2024 Segment revenue: Watches & Jewelry,10577.0,10577.0,True
+Official source comparison: 2024 Segment revenue: Selective Retailing,18262.0,18262.0,True
+Official source comparison: 2024 Segment revenue: Other Activities,504.0,504.0,True
+Official source comparison: 2025 Segment revenue: Wines & Spirits,5358.0,5358.0,True
+Official source comparison: 2025 Segment revenue: Fashion & Leather Goods,37770.0,37770.0,True
+Official source comparison: 2025 Segment revenue: Perfumes & Cosmetics,8174.0,8174.0,True
+Official source comparison: 2025 Segment revenue: Watches & Jewelry,10486.0,10486.0,True
+Official source comparison: 2025 Segment revenue: Selective Retailing,18348.0,18348.0,True
+Official source comparison: 2025 Segment revenue: Other Activities,671.0,671.0,True
+Official source comparison: 2024 Combined depreciation/provisions and ROU depreciation add-back,7796.0,7796.0,True
+Official source comparison: 2025 Combined depreciation/provisions and ROU depreciation add-back,8001.0,8001.0,True
+Official source comparison: 2024 Lease liabilities,17832.0,17832.0,True
+Official source comparison: 2025 Lease liabilities,16018.0,16018.0,True
+Official source comparison: 2025 Diluted weighted-average shares (millions),497.976118,497.976118,True
+Official source comparison: 2025 Gross financial debt used in WACC,20343.0,20343.0,True
+No official-source comparison mismatches,0,0,True
+2023 official operating FCF reconciliation,8104,8104,True
+2024 official operating FCF reconciliation,10478,10478,True
+2025 official operating FCF reconciliation,11333,11333,True
+2023 historical gross profit,59277.0,59277.0,True
+2024 historical gross profit,56765.0,56765.0,True
+2025 historical gross profit,53528.0,53528.0,True
+2024 Gross profit arithmetic,56765.0,56765.0,True
+2024 EBIT arithmetic,18907.0,18907.0,True
+2024 Profit before tax arithmetic,18115.0,18115.0,True
+2024 Net profit arithmetic,12958.0,12958.0,True
+2024 Group profit arithmetic,12550.0,12550.0,True
+2025 Gross profit arithmetic,53528.0,53528.0,True
+2025 EBIT arithmetic,17099.0,17099.0,True
+2025 Profit before tax arithmetic,16698.0,16698.0,True
+2025 Net profit arithmetic,11222.0,11222.0,True
+2025 Group profit arithmetic,10878.0,10878.0,True
+2026 Gross profit arithmetic,53669.40355000001,53669.40355000001,True
+2026 EBIT arithmetic,17109.64444,17109.64444,True
+2026 Profit before tax arithmetic,16625.40922,16625.40922,True
+2026 Net profit arithmetic,11970.2946384,11970.2946384,True
+2026 Group profit arithmetic,11611.185799248,11611.185799248,True
+2027 Gross profit arithmetic,56347.364413,56347.364413,True
+2027 EBIT arithmetic,18754.421289699996,18754.421289699996,True
+2027 Profit before tax arithmetic,18249.818026299996,18249.818026299996,True
+2027 Net profit arithmetic,13139.868978935996,13139.868978935996,True
+2027 Group profit arithmetic,12745.672909567917,12745.672909567917,True
+2028 Gross profit arithmetic,59771.151431775026,59771.151431775026,True
+2028 EBIT arithmetic,20720.665829682006,20720.665829682006,True
+2028 Profit before tax arithmetic,20277.916559817008,20277.916559817008,True
+2028 Net profit arithmetic,14600.099923068245,14600.099923068245,True
+2028 Group profit arithmetic,14162.096925376198,14162.096925376198,True
+2029 Gross profit arithmetic,63174.621220364425,63174.621220364425,True
+2029 EBIT arithmetic,22761.44441027836,22761.44441027836,True
+2029 Profit before tax arithmetic,22296.92513659921,22296.92513659921,True
+2029 Net profit arithmetic,16053.78609835143,16053.78609835143,True
+2029 Group profit arithmetic,15572.172515400885,15572.172515400885,True
+2030 Gross profit arithmetic,65893.44043307644,65893.44043307644,True
+2030 EBIT arithmetic,23741.018979564305,23741.018979564305,True
+2030 Profit before tax arithmetic,23256.508388144626,23256.508388144626,True
+2030 Net profit arithmetic,16744.68603946413,16744.68603946413,True
+2030 Group profit arithmetic,16242.345458280206,16242.345458280206,True
+2024 segment revenue reconciliation,84683.0,84683.0,True
+2025 segment revenue reconciliation,80807.0,80807.0,True
+2026 segment revenue reconciliation,80705.87000000001,80705.87000000001,True
+2027 segment revenue reconciliation,84100.5439,84100.5439,True
+2028 segment revenue reconciliation,88549.85397300002,88549.85397300003,True
+2029 segment revenue reconciliation,92903.85473583003,92903.85473583003,True
+2030 segment revenue reconciliation,96902.11828393592,96902.11828393592,True
+WACC versus Excel cached output,0.08050011873804759,0.08050011873804759,True
+Python versus Excel DCF: Terminal Value,317123.8189367895,317123.8189367895,True
+Python versus Excel DCF: PV of Terminal Value,215330.11288211268,215330.1128821127,True
+Python versus Excel DCF: PV of Forecast Cash Flows,59811.117750157646,59811.117750157646,True
+Python versus Excel DCF: Enterprise Value,275141.23063227034,275141.23063227034,True
+Python versus Excel DCF: Illustrative Equity Value,244458.23063227034,244458.23063227034,True
+Python versus Excel DCF: Illustrative Value Per Share (EUR),490.9035228718947,490.9035228718947,True
+Python versus Excel Bear scenario: PV of Forecast FCFF,49357.50083155188,49357.50083155188,True
+Python versus Excel Bear scenario: Terminal Value,188832.04451170083,188832.04451170083,True
+Python versus Excel Bear scenario: PV of Terminal Value,122446.70681028796,122446.70681028796,True
+Python versus Excel Bear scenario: Enterprise Value,171804.20764183984,171804.20764183984,True
+Python versus Excel Bear scenario: Equity Value,141121.20764183984,141121.20764183984,True
+Python versus Excel Bear scenario: Implied Share Price,283.389509136741,283.389509136741,True
+Python versus Excel Base scenario: PV of Forecast FCFF,59811.11775015765,59811.11775015766,True
+Python versus Excel Base scenario: Terminal Value,317123.8189367895,317123.8189367895,True
+Python versus Excel Base scenario: PV of Terminal Value,215330.11288211268,215330.1128821127,True
+Python versus Excel Base scenario: Enterprise Value,275141.23063227034,275141.23063227034,True
+Python versus Excel Base scenario: Equity Value,244458.23063227034,244458.23063227034,True
+Python versus Excel Base scenario: Implied Share Price,490.9035228718947,490.9035228718947,True
+Python versus Excel Bull scenario: PV of Forecast FCFF,69088.21900136057,69088.21900136057,True
+Python versus Excel Bull scenario: Terminal Value,508613.32078281644,508613.32078281644,True
+Python versus Excel Bull scenario: PV of Terminal Value,361787.9779234503,361787.9779234503,True
+Python versus Excel Bull scenario: Enterprise Value,430876.1969248109,430876.1969248109,True
+Python versus Excel Bull scenario: Equity Value,400193.1969248109,400193.1969248109,True
+Python versus Excel Bull scenario: Implied Share Price,803.6393362237723,803.6393362237723,True
+Excel WACC check,PASS,PASS,True
+Excel overall reconciliation check,PASS,PASS,True
+Excel scenario reconciliation check,PASS,PASS,True
+All workbook formulas have cached values,0,0,True
+No cached Excel formula errors,0,0,True
+No broken formula references,0,0,True
+2024 balance sheet balances,0.0,0,True
+2025 balance sheet balances,0.0,0,True
+2026 balance sheet balances,0.0,0,True
+2027 balance sheet balances,0.0,0,True
+2028 balance sheet balances,0.0,0,True
+2029 balance sheet balances,5.820766091346741e-11,0,True
+2030 balance sheet balances,2.9103830456733704e-11,0,True
+"Python versus Excel sensitivity: WACC 7.0%, growth 1.5%",515.764422296037,515.7644222960371,True
+"Python versus Excel sensitivity: WACC 7.0%, growth 2.0%",563.5935647276256,563.5935647276257,True
+"Python versus Excel sensitivity: WACC 7.0%, growth 2.5%",622.0514054773447,622.0514054773447,True
+"Python versus Excel sensitivity: WACC 7.0%, growth 3.0%",695.1237064144937,695.1237064144938,True
+"Python versus Excel sensitivity: WACC 7.0%, growth 3.5%",789.0738076193996,789.0738076193998,True
+"Python versus Excel sensitivity: WACC 7.5%, growth 1.5%",466.655190461228,466.6551904612279,True
+"Python versus Excel sensitivity: WACC 7.5%, growth 2.0%",505.77642955359863,505.7764295535985,True
+"Python versus Excel sensitivity: WACC 7.5%, growth 2.5%",552.7219164644432,552.7219164644431,True
+"Python versus Excel sensitivity: WACC 7.5%, growth 3.0%",610.0997337999199,610.0997337999198,True
+"Python versus Excel sensitivity: WACC 7.5%, growth 3.5%",681.8220054692661,681.8220054692661,True
+"Python versus Excel sensitivity: WACC 8.0%, growth 1.5%",425.1172357343356,425.11723573433574,True
+"Python versus Excel sensitivity: WACC 8.0%, growth 2.0%",457.61105568586055,457.61105568586055,True
+"Python versus Excel sensitivity: WACC 8.0%, growth 2.5%",496.012842901299,496.012842901299,True
+"Python versus Excel sensitivity: WACC 8.0%, growth 3.0%",542.0949875598252,542.0949875598252,True
+"Python versus Excel sensitivity: WACC 8.0%, growth 3.5%",598.417608809135,598.4176088091351,True
+"Python versus Excel sensitivity: WACC 8.5%, growth 1.5%",389.52780479542025,389.52780479542025,True
+"Python versus Excel sensitivity: WACC 8.5%, growth 2.0%",416.86979033571515,416.86979033571515,True
+"Python versus Excel sensitivity: WACC 8.5%, growth 2.5%",448.76877346605903,448.76877346605903,True
+"Python versus Excel sensitivity: WACC 8.5%, growth 3.0%",486.4675717110111,486.4675717110111,True
+"Python versus Excel sensitivity: WACC 8.5%, growth 3.5%",531.7061296049536,531.7061296049536,True
+"Python versus Excel sensitivity: WACC 9.0%, growth 1.5%",358.6968872189865,358.6968872189865,True
+"Python versus Excel sensitivity: WACC 9.0%, growth 2.0%",381.9614611647063,381.9614611647063,True
+"Python versus Excel sensitivity: WACC 9.0%, growth 2.5%",408.80520033284444,408.80520033284444,True
+"Python versus Excel sensitivity: WACC 9.0%, growth 3.0%",440.1228960290057,440.1228960290057,True
+"Python versus Excel sensitivity: WACC 9.0%, growth 3.5%",477.13471821537814,477.13471821537814,True
+"Python versus Excel sensitivity: WACC 9.5%, growth 1.5%",331.73198305607383,331.73198305607383,True
+"Python versus Excel sensitivity: WACC 9.5%, growth 2.0%",351.7192158876315,351.7192158876314,True
+"Python versus Excel sensitivity: WACC 9.5%, growth 2.5%",374.5617676951257,374.56176769512564,True
+"Python versus Excel sensitivity: WACC 9.5%, growth 3.0%",400.91855824223467,400.9185582422346,True
+"Python versus Excel sensitivity: WACC 9.5%, growth 3.5%",431.66814721386174,431.6681472138617,True
+"Python versus Excel sensitivity: WACC 10.0%, growth 1.5%",307.95059951420126,307.95059951420126,True
+"Python versus Excel sensitivity: WACC 10.0%, growth 2.0%",325.2679220329422,325.2679220329422,True
+"Python versus Excel sensitivity: WACC 10.0%, growth 2.5%",344.89422088751496,344.89422088751496,True
+"Python versus Excel sensitivity: WACC 10.0%, growth 3.0%",367.3242767213127,367.3242767213127,True
+"Python versus Excel sensitivity: WACC 10.0%, growth 3.5%",393.2051103756947,393.2051103756947,True
+Monte Carlo simulation count,10000,10000,True
+Monte Carlo values are finite,True,True,True

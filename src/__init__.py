@@ -1,0 +1,1 @@
+"""LVMH financial analytics project."""

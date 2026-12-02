@@ -1,0 +1,152 @@
+{
+  "workbook_audit": {
+    "worksheet_count": 17,
+    "formula_count": 817,
+    "formulas_missing_cached_value": 0,
+    "cached_formula_errors": 0,
+    "formula_reference_errors": 0,
+    "per_sheet_formula_counts": [
+      {
+        "sheet": "Historical Financials",
+        "formula_count": 17
+      },
+      {
+        "sheet": "Assumptions",
+        "formula_count": 5
+      },
+      {
+        "sheet": "Revenue Forecast",
+        "formula_count": 43
+      },
+      {
+        "sheet": "Cost Forecast",
+        "formula_count": 63
+      },
+      {
+        "sheet": "Income Statement Forecast",
+        "formula_count": 88
+      },
+      {
+        "sheet": "Working Capital",
+        "formula_count": 78
+      },
+      {
+        "sheet": "Income Statement",
+        "formula_count": 94
+      },
+      {
+        "sheet": "CapEx and Depreciation",
+        "formula_count": 45
+      },
+      {
+        "sheet": "Debt Schedule",
+        "formula_count": 51
+      },
+      {
+        "sheet": "Balance Sheet",
+        "formula_count": 91
+      },
+      {
+        "sheet": "Cash Flow Statement",
+        "formula_count": 70
+      },
+      {
+        "sheet": "WACC",
+        "formula_count": 9
+      },
+      {
+        "sheet": "DCF Valuation",
+        "formula_count": 59
+      },
+      {
+        "sheet": "Sensitivity Analysis",
+        "formula_count": 35
+      },
+      {
+        "sheet": "Scenario Analysis",
+        "formula_count": 52
+      },
+      {
+        "sheet": "Model Checks",
+        "formula_count": 17
+      },
+      {
+        "sheet": "Sources and Notes",
+        "formula_count": 0
+      }
+    ],
+    "official_source_verification": {
+      "source_url": "https://lvmh-com.cdn.prismic.io/lvmh-com/aXjqHgIvOtkhB_8I_Financialdocuments-December31%2C2025.pdf",
+      "numeric_comparisons_passed": 45,
+      "numeric_comparisons_failed": 0,
+      "not_in_workbook": 2,
+      "unverified_assumptions": 7
+    },
+    "findings": [
+      {
+        "severity": "data_limitation",
+        "finding": "2023 detailed financial statements and segment revenue are not provided; historical summary coverage begins in 2023 and segment coverage begins in 2024."
+      },
+      {
+        "severity": "source_reconciled",
+        "finding": "The apparent historical operating free cash flow gap is fully reconciled by lease-liability repayments omitted from the workbook's simplified cash-flow bridge; the reported figures match LVMH's official reconciliation for 2023\u20132025.",
+        "observations": [
+          {
+            "year": 2023,
+            "net_cash_from_operating_activities_eur_m": 18400,
+            "operating_investments_eur_m": -7478,
+            "lease_liability_repayments_eur_m": -2818,
+            "calculated_operating_fcf_eur_m": 8104,
+            "reported_operating_fcf_eur_m": 8104,
+            "difference_eur_m": 0,
+            "source_url": "https://lvmh-com.cdn.prismic.io/lvmh-com/aXjqHgIvOtkhB_8I_Financialdocuments-December31%2C2025.pdf",
+            "source_reference": "2025 Financial Documents, printed p. 26"
+          },
+          {
+            "year": 2024,
+            "net_cash_from_operating_activities_eur_m": 18924,
+            "operating_investments_eur_m": -5531,
+            "lease_liability_repayments_eur_m": -2915,
+            "calculated_operating_fcf_eur_m": 10478,
+            "reported_operating_fcf_eur_m": 10478,
+            "difference_eur_m": 0,
+            "source_url": "https://lvmh-com.cdn.prismic.io/lvmh-com/aXjqHgIvOtkhB_8I_Financialdocuments-December31%2C2025.pdf",
+            "source_reference": "2025 Financial Documents, printed p. 26"
+          },
+          {
+            "year": 2025,
+            "net_cash_from_operating_activities_eur_m": 18874,
+            "operating_investments_eur_m": -4567,
+            "lease_liability_repayments_eur_m": -2974,
+            "calculated_operating_fcf_eur_m": 11333,
+            "reported_operating_fcf_eur_m": 11333,
+            "difference_eur_m": 0,
+            "source_url": "https://lvmh-com.cdn.prismic.io/lvmh-com/aXjqHgIvOtkhB_8I_Financialdocuments-December31%2C2025.pdf",
+            "source_reference": "2025 Financial Documents, printed p. 26"
+          }
+        ]
+      },
+      {
+        "severity": "assumption_limitation",
+        "finding": "Market-derived WACC inputs, illustrative equity value, and terminal growth are not substantiated by LVMH's financial statements. The DCF deducts lease liabilities, while lease debt weighting and forecast lease reinvestment are not fully matched."
+      },
+      {
+        "severity": "forecast_limitation",
+        "finding": "The simplified forecast holds gross debt and other liabilities constant and assumes 50% dividend payout and no other asset movements, mechanically producing substantial cash accumulation."
+      },
+      {
+        "severity": "forecast_limitation",
+        "finding": "Forecast net debt is a gross-debt-less-cash proxy; LVMH's reported definition also includes current financial assets and derivative values, so the forecast is not directly comparable to reported net financial debt."
+      }
+    ]
+  },
+  "validation_passed": 169,
+  "validation_total": 169,
+  "validation_failures": [],
+  "wacc": 0.08050011873804759,
+  "enterprise_value_eur_m": 275141.23063227034,
+  "equity_value_eur_m": 244458.23063227034,
+  "value_per_share_eur": 490.9035228718947,
+  "monte_carlo_count": 10000,
+  "monte_carlo_median_eur_per_share": 470.48102674432823
+}
