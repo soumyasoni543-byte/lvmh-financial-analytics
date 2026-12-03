@@ -2,6 +2,8 @@
 
 A company-level financial modelling case study that connects official LVMH reporting to an Excel three-statement forecast, Python valuation engine, SQLite analytics layer, and Streamlit dashboard.
 
+This is an independent educational research project. It is not affiliated with, commissioned by, or endorsed by LVMH, and it is not investment advice.
+
 **Live dashboard:** [lvmh-financial-analytics.streamlit.app](https://lvmh-financial-analytics.streamlit.app/)
 
 All forward-looking outputs are illustrative case-study assumptions. They are not company guidance, investment advice, or a price target. The valuation is not calibrated to current market data.
@@ -118,4 +120,4 @@ The full test suite exercises source reconciliation, SQL calculations and edge c
 
 ## AI-assisted development disclosure
 
-AI assistance was used to review code and financial formulas, develop tests, and improve documentation. Official historical inputs were cross-checked to cited LVMH disclosures; generated valuations remain model outputs that require analyst review. No AI-generated market inputs or financial source values are represented as verified facts.
+AI assistance was used to review code and financial formulas, develop tests, and improve documentation. Official historical inputs were cross-checked to cited LVMH disclosures; generated valuations remain illustrative model outputs that require analyst review. AI was not used as a source for market inputs or reported financial facts.

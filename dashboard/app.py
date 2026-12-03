@@ -41,30 +41,46 @@ st.markdown(
         --ink: {INK}; --muted: {MUTED};
     }}
     .stApp {{ background: var(--paper); color: var(--ink); }}
-    [data-testid="stHeader"] {{ background: rgba(247,248,250,0.94); }}
+    [data-testid="stHeader"] {{
+        position: sticky; top: 0; z-index: 1001; height: 2.75rem;
+        background: rgba(247,248,250,0.97); border-bottom: 1px solid #E1E6EC;
+    }}
+    [data-testid="stMainBlockContainer"] {{
+        max-width: 100%; padding-top: 1rem; padding-left: clamp(0.8rem, 2vw, 2rem);
+        padding-right: clamp(0.8rem, 2vw, 2rem); padding-bottom: 1.25rem;
+    }}
     [data-testid="stSidebar"] {{ background: {NAVY}; }}
     [data-testid="stSidebar"] * {{ color: #F7F8FA; }}
     [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {{ color: #D7DEE8; }}
     h1, h2, h3 {{ color: {NAVY}; letter-spacing: -0.02em; }}
-    h1 {{ font-size: 2rem; }}
+    h1 {{ font-size: 2rem; line-height: 1.16; }}
+    h1, h2, h3, [data-testid="stSubheader"] {{ overflow-wrap: anywhere; }}
     .hero {{
         background: linear-gradient(110deg, {NAVY}, #203B5A);
         border: 1px solid #2B4562; border-radius: 12px; color: white;
-        padding: 1.3rem 1.6rem; margin: 0.3rem 0 1.2rem 0;
+        padding: 1.05rem 1.35rem; margin: 0.15rem 0 0.8rem 0;
     }}
     .hero-kicker {{
         color: {CHAMPAGNE}; font-size: 0.72rem; font-weight: 700;
         letter-spacing: 0.16em; text-transform: uppercase;
     }}
-    .hero-title {{ color: white; font-size: 1.8rem; font-weight: 650; margin: 0.25rem 0; }}
+    .hero-title {{ color: white; font-size: clamp(1.35rem, 2.6vw, 1.8rem); font-weight: 650; margin: 0.25rem 0; line-height: 1.18; }}
     .hero-copy {{ color: #D7DEE8; font-size: 0.9rem; margin: 0; }}
     div[data-testid="stMetric"] {{
         background: {WHITE}; border: 1px solid #E1E6EC; border-top: 3px solid {CHAMPAGNE};
-        border-radius: 9px; padding: 0.85rem 1rem; box-shadow: 0 2px 8px rgba(19,38,63,0.04);
+        border-radius: 9px; padding: 0.72rem 0.82rem; min-width: 0; height: 100%;
+        box-sizing: border-box; box-shadow: 0 2px 8px rgba(19,38,63,0.04);
     }}
-    div[data-testid="stMetricLabel"] p {{ color: {MUTED}; font-size: 0.78rem; }}
-    div[data-testid="stMetricValue"] {{ color: {NAVY}; font-weight: 650; }}
-    button[data-baseweb="tab"] {{ color: {MUTED}; font-weight: 600; }}
+    div[data-testid="stMetricLabel"] {{ min-height: 2.05rem; align-items: flex-start; }}
+    div[data-testid="stMetricLabel"] p {{ color: {MUTED}; font-size: 0.76rem; line-height: 1.2; white-space: normal; }}
+    div[data-testid="stMetricValue"] {{
+        color: {NAVY}; font-weight: 650; font-size: clamp(0.98rem, 1.5vw, 1.42rem);
+        line-height: 1.12; white-space: normal; overflow-wrap: anywhere;
+    }}
+    div[data-testid="stMetricValue"] > div {{ white-space: normal; overflow-wrap: anywhere; }}
+    div[data-testid="stMetricDelta"] {{ font-size: 0.76rem; line-height: 1.18; white-space: normal; }}
+    div[data-testid="stTabs"] [data-baseweb="tab-list"] {{ gap: 0.15rem; }}
+    button[data-baseweb="tab"] {{ color: {MUTED}; font-weight: 600; white-space: nowrap; padding: 0.55rem 0.65rem; }}
     button[data-baseweb="tab"][aria-selected="true"] {{
         color: {NAVY}; border-bottom-color: {CHAMPAGNE};
     }}
@@ -76,9 +92,30 @@ st.markdown(
     }}
     .section-note {{
         background: #F0ECE4; border-left: 3px solid {CHAMPAGNE}; border-radius: 4px;
-        color: {INK}; padding: 0.7rem 0.9rem; font-size: 0.87rem;
+        color: {INK}; padding: 0.58rem 0.78rem; font-size: 0.85rem; line-height: 1.45;
     }}
     .source-line {{ color: {MUTED}; font-size: 0.78rem; }}
+    @media (max-width: 1100px) {{
+        [data-testid="stMainBlockContainer"] {{ padding-top: 3.25rem; }}
+        div[data-testid="stMetric"] {{ padding: 0.62rem 0.65rem; }}
+        div[data-testid="stMetricLabel"] p {{ font-size: 0.72rem; }}
+        div[data-testid="stMetricValue"] {{ font-size: clamp(0.92rem, 1.8vw, 1.18rem); }}
+        button[data-baseweb="tab"] {{ padding: 0.5rem 0.45rem; font-size: 0.88rem; }}
+    }}
+    @media (max-width: 700px) {{
+        /* Streamlit's mobile toolbar overlays the page top; reserve a clear row below it. */
+        [data-testid="stMainBlockContainer"] {{ padding-top: 3.25rem; }}
+        .hero {{ padding: 0.85rem 1rem; margin-bottom: 0.65rem; }}
+        .hero-kicker {{ font-size: 0.64rem; letter-spacing: 0.12em; }}
+        .hero-copy {{ font-size: 0.82rem; }}
+        div[data-testid="stMetric"] {{ padding: 0.65rem 0.7rem; }}
+        div[data-testid="stMetricValue"] {{ font-size: 1.12rem; }}
+        div[data-testid="stMetricLabel"] {{ min-height: auto; }}
+        div[data-testid="stMetricLabel"] p {{ font-size: 0.78rem; }}
+        div[data-testid="stTabs"] [data-baseweb="tab-list"] {{ overflow-x: auto; }}
+        button[data-baseweb="tab"] {{ padding: 0.48rem 0.55rem; font-size: 0.82rem; }}
+        [data-testid="stDownloadButton"] button {{ width: 100%; white-space: normal; line-height: 1.25; }}
+    }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -109,7 +146,16 @@ def assumption(tables: dict[str, pd.DataFrame], name: str) -> float:
 
 
 def format_eur_m(value: float) -> str:
-    return f"EUR {value:,.0f}m"
+    amount = float(value)
+    sign = "-" if amount < 0 else ""
+    absolute = abs(amount)
+    if absolute >= 1_000:
+        return f"{sign}€{absolute / 1_000:,.2f}bn"
+    return f"{sign}€{absolute:,.0f}m"
+
+
+def format_eur_per_share(value: float) -> str:
+    return f"€{value:,.2f}"
 
 
 def format_percent(value: float) -> str:
@@ -135,13 +181,15 @@ def style_figure(figure: go.Figure, height: int = 390) -> go.Figure:
         paper_bgcolor=WHITE,
         plot_bgcolor=WHITE,
         font={"family": "Arial, sans-serif", "color": INK, "size": 12},
-        title_font={"color": NAVY, "size": 17},
+        title_font={"color": NAVY, "size": 16},
+        title_x=0,
         legend_title_text="",
-        margin={"l": 18, "r": 18, "t": 58, "b": 18},
+        legend={"orientation": "h", "x": 0, "y": -0.18, "xanchor": "left", "yanchor": "top", "font": {"size": 10}},
+        margin={"l": 42, "r": 14, "t": 44, "b": 52},
         hoverlabel={"bgcolor": WHITE, "font_color": NAVY},
     )
-    figure.update_xaxes(showgrid=False, linecolor="#D9E0E7")
-    figure.update_yaxes(gridcolor="#E9EDF1", zerolinecolor="#D9E0E7")
+    figure.update_xaxes(showgrid=False, linecolor="#D9E0E7", automargin=True)
+    figure.update_yaxes(gridcolor="#E9EDF1", zerolinecolor="#D9E0E7", automargin=True)
     return figure
 
 
@@ -227,13 +275,14 @@ with overview:
         format_eur_m(latest.operating_free_cash_flow_eur_m),
         format_percent(yoy_fcf),
     )
+    debt_change = latest.net_financial_debt_eur_m - prior.net_financial_debt_eur_m
     kpis[3].metric(
         "Net financial debt",
         format_eur_m(latest.net_financial_debt_eur_m),
-        format_eur_m(latest.net_financial_debt_eur_m - prior.net_financial_debt_eur_m),
+        f"{format_eur_m(debt_change)} vs 2024",
         delta_color="inverse",
     )
-    kpis[4].metric("Illustrative DCF/share", f"EUR {base_valuation.value_per_share:,.2f}")
+    kpis[4].metric("Illustrative DCF/share", format_eur_per_share(base_valuation.value_per_share))
 
     st.markdown(
         '<div class="section-note">Official reported history is separated from illustrative forecasts. '
@@ -264,10 +313,11 @@ with overview:
         var_name="measure",
         value_name="EUR million",
     )
+    comparison_long["EUR billion"] = comparison_long["EUR million"] / 1_000
     chart = px.line(
         comparison_long,
         x="year",
-        y="EUR million",
+        y="EUR billion",
         color="measure",
         line_dash="data_status",
         markers=True,
@@ -276,9 +326,16 @@ with overview:
             "Recurring operating profit": BLUE,
             "Net profit": CHAMPAGNE,
         },
-        hover_data={"data_status": True, "EUR million": ":,.0f"},
+        hover_data={"data_status": True, "EUR billion": ":.2f"},
+        labels={"EUR billion": "EUR billion", "data_status": "Data status"},
     )
-    chart.update_layout(title="Historical versus forecast financial trajectory")
+    chart.update_layout(
+        title="Reported results and illustrative outlook",
+        yaxis_title="EUR billion",
+        yaxis_tickprefix="€",
+        yaxis_tickformat=".0f",
+        hovermode="x unified",
+    )
     st.plotly_chart(style_figure(chart), width="stretch")
     st.dataframe(comparison, width="stretch", hide_index=True)
 
@@ -301,10 +358,11 @@ with performance:
         value_name="EUR million",
     )
     performance_long["measure"] = performance_long["measure"].map(metric_names)
+    performance_long["EUR billion"] = performance_long["EUR million"] / 1_000
     performance_chart = px.line(
         performance_long,
         x="year",
-        y="EUR million",
+        y="EUR billion",
         color="measure",
         markers=True,
         color_discrete_map={
@@ -313,7 +371,13 @@ with performance:
             "Net profit": CHAMPAGNE,
         },
     )
-    performance_chart.update_layout(title="Reported income statement")
+    performance_chart.update_layout(
+        title="Reported revenue and profit",
+        yaxis_title="EUR billion",
+        yaxis_tickprefix="€",
+        yaxis_tickformat=".0f",
+        hovermode="x unified",
+    )
     st.plotly_chart(style_figure(performance_chart), width="stretch")
 
     margins = selected_history[["year", "revenue_eur_m", "gross_profit_eur_m"]].copy()
@@ -329,13 +393,18 @@ with performance:
         markers=True,
         color_discrete_sequence=[NAVY, BLUE, CHAMPAGNE],
     )
-    margin_chart.update_layout(title="Profitability and margins", yaxis_tickformat=".0%")
+    margin_chart.update_layout(
+        title="Reported profitability margins",
+        yaxis_title="Percent of revenue",
+        yaxis_tickformat=".0%",
+        hovermode="x unified",
+    )
     st.plotly_chart(style_figure(margin_chart), width="stretch")
 
     st.subheader("Official operating free cash flow reconciliation")
     st.caption(
-        "Lease-liability repayments explain the difference between cash flow after "
-        "operating investment and LVMH's reported operating free cash flow."
+        "EUR millions. Lease-liability repayments explain the difference between cash "
+        "flow after operating investment and LVMH's reported operating free cash flow."
     )
     st.dataframe(fcf_reconciliation, width="stretch", hide_index=True)
     download_frame(
@@ -357,15 +426,26 @@ with segment_tab:
         key="segment_years",
     )
     selected_segments = segments[segments["year"].isin(selected_segment_years)]
+    segment_chart_data = selected_segments.copy()
+    segment_chart_data["revenue_eur_bn"] = segment_chart_data["revenue_eur_m"] / 1_000
     segment_chart = px.bar(
-        selected_segments,
+        segment_chart_data,
         x="year",
-        y="revenue_eur_m",
+        y="revenue_eur_bn",
         color="segment",
         barmode="stack",
+        hover_data={"revenue_eur_bn": ":.2f", "revenue_eur_m": ":,.0f", "data_status": True},
+        labels={"revenue_eur_bn": "EUR billion", "revenue_eur_m": "EUR million", "data_status": "Data status"},
         color_discrete_sequence=[NAVY, BLUE, CHAMPAGNE, "#8190A1", "#B6A58A", GREEN],
     )
-    segment_chart.update_layout(title="Revenue mix by business group", yaxis_title="EUR million")
+    segment_chart.update_layout(
+        title="Revenue mix by business group",
+        yaxis_title="EUR billion",
+        yaxis_tickprefix="€",
+        yaxis_tickformat=".0f",
+        barmode="stack",
+        hovermode="x unified",
+    )
     st.plotly_chart(style_figure(segment_chart), width="stretch")
     growth = selected_segments.dropna(subset=["yoy_growth"])
     growth_chart = px.line(
@@ -374,14 +454,21 @@ with segment_tab:
         y="yoy_growth",
         color="segment",
         markers=True,
+        hover_data={"yoy_growth": ":.1%", "segment": True},
         color_discrete_sequence=[NAVY, BLUE, CHAMPAGNE, "#8190A1", "#B6A58A", GREEN],
     )
-    growth_chart.update_layout(title="Business-group year-over-year growth", yaxis_tickformat=".0%")
+    growth_chart.update_layout(
+        title="Business-group revenue growth",
+        yaxis_title="Year-over-year change",
+        yaxis_tickformat=".0%",
+        hovermode="x unified",
+    )
     st.plotly_chart(style_figure(growth_chart), width="stretch")
     st.dataframe(
         selected_segments.pivot(index="segment", columns="year", values="revenue_eur_m").round(1),
         width="stretch",
     )
+    st.caption("Tabular revenue values are EUR millions; chart axes are EUR billions.")
     download_frame(
         selected_segments,
         "Download selected segment data",
@@ -436,10 +523,11 @@ with forecast_tab:
             "net_profit_eur_m": "Net profit",
         }
     )
+    forecast_comparison["EUR billion"] = forecast_comparison["EUR million"] / 1_000
     forecast_chart = px.line(
         forecast_comparison,
         x="year",
-        y="EUR million",
+        y="EUR billion",
         color="measure",
         line_dash="data_status",
         markers=True,
@@ -448,8 +536,15 @@ with forecast_tab:
             "Recurring operating profit": BLUE,
             "Net profit": CHAMPAGNE,
         },
+        hover_data={"data_status": True, "measure": True, "EUR billion": ":.2f"},
     )
-    forecast_chart.update_layout(title="Reported actuals and forecast by financial measure")
+    forecast_chart.update_layout(
+        title="Reported actuals and illustrative forecast",
+        yaxis_title="EUR billion",
+        yaxis_tickprefix="€",
+        yaxis_tickformat=".0f",
+        hovermode="x unified",
+    )
     st.plotly_chart(style_figure(forecast_chart), width="stretch")
     st.subheader("Forecast line items")
     st.dataframe(forecast, width="stretch", hide_index=True)
@@ -483,11 +578,12 @@ with valuation_tab:
     terminal_growth = terminal_growth_percent / 100
     current = calculate_dcf(fcff, wacc, terminal_growth, claims, shares)
     with right:
-        cards = st.columns(4)
-        cards[0].metric("Enterprise value", format_eur_m(current.enterprise_value))
-        cards[1].metric("Equity value", format_eur_m(current.equity_value))
-        cards[2].metric("Value per share", f"EUR {current.value_per_share:,.2f}")
-        cards[3].metric(
+        valuation_cards = st.columns(2)
+        valuation_cards[0].metric("Enterprise value", format_eur_m(current.enterprise_value))
+        valuation_cards[1].metric("Equity value", format_eur_m(current.equity_value))
+        share_cards = st.columns(2)
+        share_cards[0].metric("Value per share", format_eur_per_share(current.value_per_share))
+        share_cards[1].metric(
             "PV of terminal value",
             format_percent(current.pv_terminal_value / current.enterprise_value),
         )
@@ -508,22 +604,64 @@ with valuation_tab:
     z_values = sensitivity_frame["value_per_share_eur"].to_numpy().reshape(
         len(wacc_grid), len(growth_grid)
     )
+    growth_labels = [f"{value:.2%}" for value in growth_grid]
+    wacc_labels = [f"{value:.2%}" for value in wacc_grid]
     heatmap = go.Figure(
         data=go.Heatmap(
             z=z_values,
-            x=[f"{value:.2%}" for value in growth_grid],
-            y=[f"{value:.2%}" for value in wacc_grid],
+            x=growth_grid,
+            y=wacc_grid,
             colorscale=[[0, "#F3E9D7"], [0.5, CHAMPAGNE], [1, NAVY]],
+            zmin=float(np.nanmin(z_values)),
+            zmax=float(np.nanmax(z_values)),
             colorbar={"title": "EUR/share"},
-            hovertemplate="WACC %{y}<br>Terminal growth %{x}<br>EUR %{z:,.2f}<extra></extra>",
+            hovertemplate="WACC %{y:.2%}<br>Terminal growth %{x:.2%}<br>Value: €%{z:,.2f}/share<extra></extra>",
         )
     )
+    z_min = float(np.nanmin(z_values))
+    z_max = float(np.nanmax(z_values))
+    z_span = max(z_max - z_min, 1e-9)
+    for row_index, selected_wacc in enumerate(wacc_grid):
+        for column_index, selected_growth in enumerate(growth_grid):
+            value = float(z_values[row_index, column_index])
+            normalized = (value - z_min) / z_span
+            text_color = WHITE if normalized >= 0.76 else NAVY
+            heatmap.add_annotation(
+                x=float(selected_growth),
+                y=float(selected_wacc),
+                text=f"€{value:,.0f}",
+                showarrow=False,
+                font={"color": text_color, "size": 9},
+                xanchor="center",
+                yanchor="middle",
+            )
+    selected_row = int(np.argmin(np.abs(wacc_grid - wacc)))
+    selected_column = int(np.argmin(np.abs(growth_grid - terminal_growth)))
+    x_half = float(np.min(np.diff(growth_grid)) / 2) if len(growth_grid) > 1 else 0.005
+    y_half = float(np.min(np.diff(wacc_grid)) / 2) if len(wacc_grid) > 1 else 0.005
+    heatmap.add_shape(
+        type="rect",
+        x0=float(growth_grid[selected_column] - x_half),
+        x1=float(growth_grid[selected_column] + x_half),
+        y0=float(wacc_grid[selected_row] - y_half),
+        y1=float(wacc_grid[selected_row] + y_half),
+        line={"color": CHAMPAGNE, "width": 4},
+        fillcolor="rgba(0,0,0,0)",
+        layer="above",
+    )
     heatmap.update_layout(
-        title="Value-per-share sensitivity around selected assumptions",
+        title="DCF value per diluted share",
         xaxis_title="Terminal growth",
         yaxis_title="WACC",
+        xaxis={"tickmode": "array", "tickvals": growth_grid, "ticktext": growth_labels, "range": [growth_grid.min() - x_half, growth_grid.max() + x_half]},
+        yaxis={"tickmode": "array", "tickvals": wacc_grid, "ticktext": wacc_labels, "range": [wacc_grid.min() - y_half, wacc_grid.max() + y_half]},
+        margin={"l": 62, "r": 20, "t": 48, "b": 42},
     )
-    st.plotly_chart(style_figure(heatmap, height=440), width="stretch")
+    st.plotly_chart(style_figure(heatmap, height=410), width="stretch")
+    st.caption(
+        f"Gold outline marks the selected WACC ({wacc:.2%}) and terminal growth "
+        f"({terminal_growth:.2%}); the value is also printed inside each cell."
+    )
     download_frame(
         pd.DataFrame(sensitivity_rows),
         "Download sensitivity grid",
@@ -555,7 +693,7 @@ with risk_tab:
     scenario_cards = st.columns(3)
     for card, scenario_name in zip(scenario_cards, ("Bear", "Base", "Bull")):
         row = scenarios.loc[scenarios["scenario"] == scenario_name].iloc[0]
-        card.metric(f"{scenario_name} value/share", f"EUR {row.value_per_share_eur:,.2f}")
+        card.metric(f"{scenario_name} value/share", format_eur_per_share(row.value_per_share_eur))
         card.caption(
             f"WACC {row.wacc:.1%} | terminal growth {row.terminal_growth:.1%}"
         )
@@ -566,7 +704,15 @@ with risk_tab:
         color="scenario",
         color_discrete_map={"Bear": BLUE, "Base": NAVY, "Bull": CHAMPAGNE},
     )
-    scenario_chart.update_layout(title="Illustrative scenario value per share")
+    scenario_chart.update_layout(
+        title="Illustrative scenario value per share",
+        yaxis_title="EUR per diluted share",
+        yaxis_tickprefix="€",
+        yaxis_tickformat=".0f",
+    )
+    scenario_chart.update_traces(
+        hovertemplate="%{x}<br>Value: €%{y:,.2f}/share<extra></extra>"
+    )
     st.plotly_chart(style_figure(scenario_chart), width="stretch")
     st.dataframe(scenarios, width="stretch", hide_index=True)
     st.caption(
@@ -600,7 +746,13 @@ with risk_tab:
         distribution.add_vline(x=float(median), line_color=color, line_width=2)
     distribution.update_layout(
         title="Simulated DCF value per share by shock structure",
-        xaxis_title="EUR/share",
+        xaxis_title="EUR per diluted share",
+        xaxis_tickprefix="€",
+        xaxis_tickformat=".0f",
+        yaxis_title="Simulation count",
+    )
+    distribution.update_traces(
+        hovertemplate="Value: €%{x:,.2f}/share<br>Simulations: %{y}<extra>%{fullData.name}</extra>"
     )
     st.plotly_chart(style_figure(distribution), width="stretch")
     summary = simulations.groupby("shock_structure")["value_per_share_eur"].agg(
@@ -677,9 +829,27 @@ with downloads:
             key="dl_database",
         )
 
+    st.divider()
+    st.subheader("Research and development disclosure")
+    disclosure_left, disclosure_right = st.columns(2)
+    with disclosure_left:
+        st.markdown("**Independent research**")
+        st.caption(
+            "An independent educational research case study. It is not affiliated with, "
+            "commissioned by, or endorsed by LVMH, and it is not investment advice."
+        )
+    with disclosure_right:
+        st.markdown("**AI-assisted development**")
+        st.caption(
+            "AI tools assisted with code review, test drafting, and documentation. "
+            "Reported figures are checked against the cited company disclosures; "
+            "AI was not used as a source for market inputs or financial facts."
+        )
+
 st.divider()
 st.markdown(
     '<p class="source-line">Sources: LVMH 2025 Financial Documents and generated project datasets. '
+    'Independent educational research; AI-assisted development is disclosed above. '
     'Forecasts and valuation assumptions are illustrative, not company guidance or investment advice.</p>',
     unsafe_allow_html=True,
 )
