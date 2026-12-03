@@ -21,3 +21,7 @@ def test_streamlit_dashboard_runs_from_generated_data_without_workbook(tmp_path)
     app = AppTest.from_file(str(dashboard_dir / "app.py")).run(timeout=30)
     assert not app.exception
     assert len(app.tabs) == 7
+    assert len(app.metric) >= 5
+    assert len(app.slider) >= 2
+    app.slider[0].set_value(app.slider[0].value + 0.25).run(timeout=30)
+    assert not app.exception

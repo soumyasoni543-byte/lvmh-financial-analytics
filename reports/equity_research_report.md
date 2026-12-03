@@ -17,7 +17,7 @@ and independently compares the reported periods and segment actuals with LVMH's 
 The workbook's historical summary figures were compared with LVMH's official 2025
 Financial Documents, which provide comparative statements for 2023–2025. Revenue by
 business group was checked for 2024–2025. The source-check CSV records the official
-reference, workbook value, difference, and status for each comparison; **45**
+reference, workbook value, difference, and status for each comparison; **48**
 numeric comparisons match.
 
 Official summary values (EUR millions):
@@ -68,11 +68,11 @@ components. The full official reconciliation is on printed page 26 of the
   The forecast debt schedule simplifies this to gross financial debt less cash. This
   forecast proxy is not fully comparable to LVMH's reported measure and is not presented
   as a verified net-debt forecast.
-- The DCF deducts reported net financial debt and lease liabilities separately.
-  WACC uses the workbook's gross financial debt but does not include lease liabilities
-  in its debt weighting. The workbook does not establish a fully matched lease-adjusted
-  FCFF/WACC convention or forecast lease additions and payments, so this is a valuation
-  methodology limitation rather than a reported-data discrepancy.
+- The DCF includes financial debt and lease liabilities in WACC debt weights, excludes
+  lease principal from FCFF, and deducts the 2025 lease claim once in the equity bridge.
+  The same illustrative debt cost is applied to lease and financial debt. Lease additions
+  and remeasurements are not forecast; annual principal repayments are held at the 2025
+  reported amount, so the forecast lease schedule remains a simplifying assumption.
 
 Source references: LVMH [2025 full-year results page](https://www.lvmh.com/en/financial-calendar/2025-full-year-results) and
 [2025 Financial Documents](https://lvmh-com.cdn.prismic.io/lvmh-com/aXjqHgIvOtkhB_8I_Financialdocuments-December31%2C2025.pdf); printed pages 2, 6–8,
@@ -119,20 +119,33 @@ simplified balance sheet/cash flow.
 
 ## Valuation methodology and result
 
+Valuation date: 31 December 2025. Market-derived assumptions remain illustrative
+because no reliable dated market inputs were available.
+
 The DCF discounts 2026–2030 unlevered free cash flow at the workbook-derived WACC and
 uses the Gordon growth method for terminal value. FCFF follows
 `EBIT × (1 − tax) + D&A − CapEx − change in operating working capital`.
-The resulting illustrative WACC is 8.05%; terminal growth is
+The resulting illustrative WACC is 7.74%; terminal growth is
 2.50%. Enterprise value is
-EUR 275,141m, illustrative equity value is
-EUR 244,458m, and implied value is
-EUR 490.90 per share.
+EUR 291,658m, illustrative equity value is
+EUR 260,975m, and implied value is
+EUR 524.07 per share.
 
 The equity bridge deducts net financial debt, minority interests, minority purchase
 commitments, and lease liabilities as shown in the source workbook. The share count is
 the supplied 2025 diluted weighted-average share count used as an outstanding-share
 proxy. No current market price is supplied, so no market-price upside/downside or
 recommendation is presented.
+
+### Change from the previous workbook valuation
+
+The previous base case was 8.05% WACC, EUR 275,141m enterprise value, EUR 244,458m
+equity value, and EUR 490.90 per share. The revised base case is 7.74%, EUR 291,658m,
+EUR 260,975m, and EUR 524.07 per share, respectively (+EUR 33.17/share, or 6.8%).
+Forecast FCFF, terminal growth, the EUR 30,683m claims bridge, and diluted weighted-
+average share proxy are unchanged. The WACC change reflects adding EUR 16,018m of
+FY2025 lease liabilities to debt weights at the same illustrative 3.5% pre-tax debt cost.
+All market-derived inputs remain illustrative and have no reliable dated source.
 
 ## Working capital and liquidity
 
@@ -146,23 +159,31 @@ ratio analysis.
 
 ### Workbook scenario analysis (illustrative)
 
-| scenario   |   wacc |   terminal_growth |   pv_forecast_fcff_eur_m |   terminal_value_eur_m |   pv_terminal_value_eur_m |   enterprise_value_eur_m |   equity_value_eur_m |   value_per_share_eur | data_status           |
-|:-----------|-------:|------------------:|-------------------------:|-----------------------:|--------------------------:|-------------------------:|---------------------:|----------------------:|:----------------------|
-| Bear       |   0.09 |              0.01 |                 49357.50 |              188832.04 |                 122446.71 |                171804.21 |            141121.21 |                283.39 | illustrative_scenario |
-| Base       |   0.08 |              0.03 |                 59811.12 |              317123.82 |                 215330.11 |                275141.23 |            244458.23 |                490.90 | illustrative_scenario |
-| Bull       |   0.07 |              0.03 |                 69088.22 |              508613.32 |                 361787.98 |                430876.20 |            400193.20 |                803.64 | illustrative_scenario |
+| scenario   | wacc   | terminal_growth   |   pv_forecast_fcff_eur_m |   terminal_value_eur_m |   pv_terminal_value_eur_m |   enterprise_value_eur_m |   equity_value_eur_m |   value_per_share_eur | data_status           |
+|:-----------|:-------|:------------------|-------------------------:|-----------------------:|--------------------------:|-------------------------:|---------------------:|----------------------:|:----------------------|
+| Bear       | 8.74%  | 1.50%             |                 49770.71 |              196899.13 |                 129504.10 |                179274.81 |            148591.81 |                298.39 | illustrative_scenario |
+| Base       | 7.74%  | 2.50%             |                 60325.75 |              335841.91 |                 231332.29 |                291658.05 |            260975.05 |                524.07 | illustrative_scenario |
+| Bull       | 6.74%  | 3.00%             |                 69699.38 |              550672.16 |                 397414.07 |                467113.45 |            436430.45 |                876.41 | illustrative_scenario |
 
 ### Monte Carlo analysis (illustrative, not a probability forecast)
 
-The 10,000 simulations use triangular distributions bounded by workbook
-bear/base/bull assumption ranges: annual revenue-growth adjustment (-2% to +2%),
-recurring operating-margin adjustment (-3% to +2%), WACC (base ±1%), and terminal growth
-(1.5% to 3.0%). The random seed is fixed for reproducibility. This distribution is a
-sensitivity exercise, not a statistically calibrated likelihood of fair value.
+The analysis runs 10,000 draws per structure with seed 42. Revenue-growth shocks use a
+triangular distribution from -2% to +2%, with a 0% mode. Recurring operating-margin
+shocks range from -3% to +2%, also with a 0% mode. WACC ranges from base WACC -1% to
++1%, with its mode at base. Terminal growth ranges from 1.5% to 3.0%, with a 2.5% mode.
+The four risk factors are sampled independently. Persistent operating shocks are held
+constant across all five forecast years, so each factor has 1.0 within-factor year
+correlation. Annual independent shocks are redrawn each year, so that correlation is
+0.0. Both outputs are sensitivity distributions, not empirical probabilities.
 
-- Median simulated value per share: EUR 470.48
-- 5th–95th percentile: EUR 392.94–EUR 570.19
-- Simulated positive-equity-value share: 100.0%
+| shock_structure    |   iterations |   median |    p05 |    p95 |
+|:-------------------|-------------:|---------:|-------:|-------:|
+| annual_independent |    10,000.00 |   501.16 | 420.41 | 606.22 |
+| persistent         |    10,000.00 |   501.55 | 416.62 | 612.63 |
+
+Persistent shocks represent a multi-year operating deviation. Annual independent shocks
+allow operating assumptions to reverse from year to year. Neither structure is
+calibrated to observed forecast errors or market-implied probabilities.
 
 ## Investment thesis and key risks
 
@@ -180,34 +201,41 @@ of leases, debt, and cash flows. These are analytical risks, not predictions.
 ## Model audit, assumptions, and limitations
 
 - Workbook inspection found 17 worksheets and
-  817 formulas. Cached formula errors:
+  862 formulas. Cached formula errors:
   0; formulas lacking cached results:
   0.
 - Python recalculates the valuation from the stored workbook inputs and checks it
   against the workbook's cached outputs; OpenPyXL itself does not calculate Excel formulas.
 - Historical detail is incomplete: only summary financials are supplied for 2023;
   the workbook has no 2023 segment detail or full three-statement history.
-- The historical operating-free-cash-flow bridge reconciles to LVMH's official statement
-  when lease-liability repayments are included; the workbook's simplified cash-flow
-  schedule omits that component. See `data/official_fcf_reconciliation.csv`.
+- Historical operating free cash flow reconciles to LVMH's published bridge. Forecast
+  lease principal is treated as financing cash flow, lease liabilities are included in
+  WACC capital weights, and the lease claim is deducted once in the equity bridge.
 - D&A/provisions is a verified cash-flow add-back proxy, not pure D&A. Historical
   fixed-asset movements are residuals.
-- Forecast cash flows assume constant gross debt/other liabilities, 50% dividend payout,
-  and no other asset movements. Cash accumulation is therefore mechanically sensitive
-  to this simplified bridge.
+- Forecast cash and financing assume constant gross financial debt, 50% dividend payout,
+  fixed annual lease principal equal to the 2025 reported amount, and no forecast lease
+  originations or other lease remeasurements. Cash remains sensitive to these assumptions.
 - Risk-free rate, equity-risk premium, beta, cost of debt, illustrative equity value,
-  and terminal growth are workbook assumptions, not inputs independently verified by
-  LVMH's financial statements. The 28% forecast tax rate is an assumption; the reported
-  2025 effective tax rate is not the same.
+  and terminal growth remain illustrative because reliable market sources and observation
+  dates are unavailable. Lease debt uses the same illustrative cost as financial debt.
+  The 28% forecast tax rate is an assumption, not the 2025 effective tax rate.
 - The forecast net-debt proxy omits financial assets and derivatives included in
-  LVMH's reported net-debt definition. The DCF's lease debt weighting and forecast lease
-  reinvestment treatment are not fully matched.
+  LVMH's reported net-debt definition. Future lease originations are not forecast because
+  the workbook has no reliable lease-addition assumption.
 - The verified diluted weighted-average share count is not a point-in-time count.
 - Forecasts, scenario adjustments, and simulation ranges are illustrative assumptions,
   not reported data or issuer guidance. 2026 interim results are not incorporated.
 
 ## Quality assurance
 
-Automated checks passed: **169/169**. Detailed formula-level
-inventory, official-source comparisons, model checks, and cached-value availability are
-in `outputs/`.
+Executed validation checks: **214/214 passed**.
+
+| category                  |   checks |   passed |   failed |
+|:--------------------------|---------:|---------:|---------:|
+| arithmetic_reconciliation |      166 |      166 |        0 |
+| source_verification       |       48 |       48 |        0 |
+
+Source comparisons and arithmetic reconciliations are tracked separately. Economic
+assumptions and model limitations are listed in `outputs/economic_model_review.csv`.
+Workbook formulas, source checks, and cash/lease roll-forwards are recorded in `outputs/`.

@@ -1,0 +1,3 @@
+shock_structure,iterations,mean_eur_per_share,median_eur_per_share,p05_eur_per_share,p95_eur_per_share
+annual_independent,10000,505.668820504,501.164513161,420.408692863,606.215416935
+persistent,10000,506.243364246,501.545411764,416.624057911,612.625893146

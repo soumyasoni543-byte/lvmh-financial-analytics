@@ -1,18 +1,19 @@
-assumption,value,data_status
-risk_free_rate,0.03,illustrative_assumption
-equity_risk_premium,0.05,illustrative_assumption
-beta,1.1,illustrative_assumption
-pre_tax_cost_of_debt,0.035,illustrative_assumption
-tax_rate,0.28,illustrative_assumption
-equity_value_eur_m,250000,illustrative_assumption
-gross_debt_eur_m,20343,illustrative_assumption
-terminal_growth,0.025,illustrative_assumption
-cost_of_equity,0.085,illustrative_assumption
-after_tax_cost_of_debt,0.0252,illustrative_assumption
-net_debt_and_other_claims_eur_m,30683,illustrative_assumption
-diluted_shares_m,497.976118,illustrative_assumption
-python_wacc,0.080500118738,illustrative_assumption
-python_terminal_value_eur_m,317123.818937,illustrative_assumption
-python_enterprise_value_eur_m,275141.230632,illustrative_assumption
-python_equity_value_eur_m,244458.230632,illustrative_assumption
-python_value_per_share_eur,490.903522872,illustrative_assumption
+assumption,value,data_status,source,observation_date
+risk_free_rate,0.03,illustrative_assumption,Illustrative workbook input; no dated market source,
+equity_risk_premium,0.05,illustrative_assumption,Illustrative workbook input; no dated market source,
+beta,1.1,illustrative_assumption,Illustrative workbook input; no dated market source,
+pre_tax_cost_of_debt,0.035,illustrative_assumption,Illustrative workbook input; no dated market source,
+tax_rate,0.28,illustrative_assumption,Illustrative forecast assumption,
+equity_value_eur_m,250000,illustrative_assumption,Illustrative workbook input; no dated market source,
+gross_debt_eur_m,20343,reported_or_derived,https://lvmh-com.cdn.prismic.io/lvmh-com/aXjqHgIvOtkhB_8I_Financialdocuments-December31%2C2025.pdf,2025-12-31
+lease_debt_eur_m,16018,reported_or_derived,https://lvmh-com.cdn.prismic.io/lvmh-com/aXjqHgIvOtkhB_8I_Financialdocuments-December31%2C2025.pdf,2025-12-31
+terminal_growth,0.025,illustrative_assumption,Illustrative workbook input; no dated market source,
+cost_of_equity,0.085,reported_or_derived,Derived from illustrative CAPM inputs,
+after_tax_cost_of_debt,0.0252,reported_or_derived,Derived from illustrative debt cost and tax inputs,
+net_debt_and_other_claims_eur_m,30683,derived_model_output,Calculated from workbook inputs and Python model,2025-12-31
+diluted_shares_m,497.976118,derived_model_output,Calculated from workbook inputs and Python model,2025-12-31
+python_wacc,0.0774068298407,derived_model_output,Calculated from workbook inputs and Python model,2025-12-31
+python_terminal_value_eur_m,335841.905705,derived_model_output,Calculated from workbook inputs and Python model,2025-12-31
+python_enterprise_value_eur_m,291658.046492,derived_model_output,Calculated from workbook inputs and Python model,2025-12-31
+python_equity_value_eur_m,260975.046492,derived_model_output,Calculated from workbook inputs and Python model,2025-12-31
+python_value_per_share_eur,524.071410373,derived_model_output,Calculated from workbook inputs and Python model,2025-12-31

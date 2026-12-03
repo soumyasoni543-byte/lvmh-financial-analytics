@@ -228,9 +228,17 @@ def _build_charts(
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(10, 6), constrained_layout=True)
-    ax.hist(simulations["value_per_share_eur"], bins=50, color=palette["navy"], alpha=0.88)
-    ax.axvline(simulations["value_per_share_eur"].median(), color=palette["champagne"], linewidth=2)
-    ax.set_title("Illustrative Monte Carlo value-per-share distribution")
+    for structure, color, label in (
+        ("persistent", palette["navy"], "Persistent operating shocks"),
+        ("annual_independent", palette["champagne"], "Independent annual shocks"),
+    ):
+        values = simulations.loc[
+            simulations["shock_structure"] == structure, "value_per_share_eur"
+        ]
+        ax.hist(values, bins=50, color=color, alpha=0.48, label=label)
+        ax.axvline(values.median(), color=color, linewidth=2)
+    ax.legend(frameon=False)
+    ax.set_title("DCF value per share under two shock structures")
     ax.set_xlabel("EUR per share")
     ax.set_ylabel("Simulation count")
     ax.grid(axis="y", alpha=0.25)
@@ -292,7 +300,12 @@ def _write_report(
         "2025–2030 forecast CAGR"
     ].map(lambda value: f"{value:.1%}")
     segment_markdown = segment_summary.to_markdown()
-    scenario_markdown = scenarios.to_markdown(index=False, floatfmt=".2f")
+    scenario_display = scenarios.copy()
+    for percentage_column in ("wacc", "terminal_growth"):
+        scenario_display[percentage_column] = scenario_display[percentage_column].map(
+            lambda value: f"{value:.2%}"
+        )
+    scenario_markdown = scenario_display.to_markdown(index=False, floatfmt=".2f")
     verified_source_checks = int(
         (official_source_verification["status"] == "verified").sum()
     )
@@ -323,6 +336,14 @@ def _write_report(
         index=False, floatfmt=",.0f"
     )
     checks_passed = int(validation["passed"].sum())
+    validation_category_table = (
+        validation.groupby("category")["passed"]
+        .agg(checks="size", passed="sum")
+    )
+    validation_category_table["failed"] = (
+        validation_category_table["checks"] - validation_category_table["passed"]
+    )
+    validation_category_markdown = validation_category_table.to_markdown()
     report = f"""# LVMH Equity Research and Financial Model Review
 
 **Valuation basis:** 31 December 2025; illustrative 2026–2030 forecasts.  
@@ -385,11 +406,11 @@ components. The full official reconciliation is on printed page 26 of the
   The forecast debt schedule simplifies this to gross financial debt less cash. This
   forecast proxy is not fully comparable to LVMH's reported measure and is not presented
   as a verified net-debt forecast.
-- The DCF deducts reported net financial debt and lease liabilities separately.
-  WACC uses the workbook's gross financial debt but does not include lease liabilities
-  in its debt weighting. The workbook does not establish a fully matched lease-adjusted
-  FCFF/WACC convention or forecast lease additions and payments, so this is a valuation
-  methodology limitation rather than a reported-data discrepancy.
+- The DCF includes financial debt and lease liabilities in WACC debt weights, excludes
+  lease principal from FCFF, and deducts the 2025 lease claim once in the equity bridge.
+  The same illustrative debt cost is applied to lease and financial debt. Lease additions
+  and remeasurements are not forecast; annual principal repayments are held at the 2025
+  reported amount, so the forecast lease schedule remains a simplifying assumption.
 
 Source references: LVMH [2025 full-year results page]({OFFICIAL_RESULTS_URL}) and
 [2025 Financial Documents]({OFFICIAL_FINANCIAL_DOCUMENTS_URL}); printed pages 2, 6–8,
@@ -429,6 +450,9 @@ simplified balance sheet/cash flow.
 
 ## Valuation methodology and result
 
+Valuation date: 31 December 2025. Market-derived assumptions remain illustrative
+because no reliable dated market inputs were available.
+
 The DCF discounts 2026–2030 unlevered free cash flow at the workbook-derived WACC and
 uses the Gordon growth method for terminal value. FCFF follows
 `EBIT × (1 − tax) + D&A − CapEx − change in operating working capital`.
@@ -443,6 +467,16 @@ commitments, and lease liabilities as shown in the source workbook. The share co
 the supplied 2025 diluted weighted-average share count used as an outstanding-share
 proxy. No current market price is supplied, so no market-price upside/downside or
 recommendation is presented.
+
+### Change from the previous workbook valuation
+
+The previous base case was 8.05% WACC, EUR 275,141m enterprise value, EUR 244,458m
+equity value, and EUR 490.90 per share. The revised base case is 7.74%, EUR 291,658m,
+EUR 260,975m, and EUR 524.07 per share, respectively (+EUR 33.17/share, or 6.8%).
+Forecast FCFF, terminal growth, the EUR 30,683m claims bridge, and diluted weighted-
+average share proxy are unchanged. The WACC change reflects adding EUR 16,018m of
+FY2025 lease liabilities to debt weights at the same illustrative 3.5% pre-tax debt cost.
+All market-derived inputs remain illustrative and have no reliable dated source.
 
 ## Working capital and liquidity
 
@@ -460,15 +494,23 @@ ratio analysis.
 
 ### Monte Carlo analysis (illustrative, not a probability forecast)
 
-The {len(simulations):,} simulations use triangular distributions bounded by workbook
-bear/base/bull assumption ranges: annual revenue-growth adjustment (-2% to +2%),
-recurring operating-margin adjustment (-3% to +2%), WACC (base ±1%), and terminal growth
-(1.5% to 3.0%). The random seed is fixed for reproducibility. This distribution is a
-sensitivity exercise, not a statistically calibrated likelihood of fair value.
+The analysis runs 10,000 draws per structure with seed 42. Revenue-growth shocks use a
+triangular distribution from -2% to +2%, with a 0% mode. Recurring operating-margin
+shocks range from -3% to +2%, also with a 0% mode. WACC ranges from base WACC -1% to
++1%, with its mode at base. Terminal growth ranges from 1.5% to 3.0%, with a 2.5% mode.
+The four risk factors are sampled independently. Persistent operating shocks are held
+constant across all five forecast years, so each factor has 1.0 within-factor year
+correlation. Annual independent shocks are redrawn each year, so that correlation is
+0.0. Both outputs are sensitivity distributions, not empirical probabilities.
 
-- Median simulated value per share: EUR {simulations.value_per_share_eur.median():,.2f}
-- 5th–95th percentile: EUR {simulations.value_per_share_eur.quantile(.05):,.2f}–EUR {simulations.value_per_share_eur.quantile(.95):,.2f}
-- Simulated positive-equity-value share: {(simulations.equity_value_eur_m > 0).mean():.1%}
+{simulations.groupby("shock_structure")["value_per_share_eur"].agg(
+    iterations="count", median="median", p05=lambda x: x.quantile(.05),
+    p95=lambda x: x.quantile(.95)
+).to_markdown(floatfmt=",.2f")}
+
+Persistent shocks represent a multi-year operating deviation. Annual independent shocks
+allow operating assumptions to reverse from year to year. Neither structure is
+calibrated to observed forecast errors or market-implied probabilities.
 
 ## Investment thesis and key risks
 
@@ -493,30 +535,34 @@ of leases, debt, and cash flows. These are analytical risks, not predictions.
   against the workbook's cached outputs; OpenPyXL itself does not calculate Excel formulas.
 - Historical detail is incomplete: only summary financials are supplied for 2023;
   the workbook has no 2023 segment detail or full three-statement history.
-- The historical operating-free-cash-flow bridge reconciles to LVMH's official statement
-  when lease-liability repayments are included; the workbook's simplified cash-flow
-  schedule omits that component. See `data/official_fcf_reconciliation.csv`.
+- Historical operating free cash flow reconciles to LVMH's published bridge. Forecast
+  lease principal is treated as financing cash flow, lease liabilities are included in
+  WACC capital weights, and the lease claim is deducted once in the equity bridge.
 - D&A/provisions is a verified cash-flow add-back proxy, not pure D&A. Historical
   fixed-asset movements are residuals.
-- Forecast cash flows assume constant gross debt/other liabilities, 50% dividend payout,
-  and no other asset movements. Cash accumulation is therefore mechanically sensitive
-  to this simplified bridge.
+- Forecast cash and financing assume constant gross financial debt, 50% dividend payout,
+  fixed annual lease principal equal to the 2025 reported amount, and no forecast lease
+  originations or other lease remeasurements. Cash remains sensitive to these assumptions.
 - Risk-free rate, equity-risk premium, beta, cost of debt, illustrative equity value,
-  and terminal growth are workbook assumptions, not inputs independently verified by
-  LVMH's financial statements. The 28% forecast tax rate is an assumption; the reported
-  2025 effective tax rate is not the same.
+  and terminal growth remain illustrative because reliable market sources and observation
+  dates are unavailable. Lease debt uses the same illustrative cost as financial debt.
+  The 28% forecast tax rate is an assumption, not the 2025 effective tax rate.
 - The forecast net-debt proxy omits financial assets and derivatives included in
-  LVMH's reported net-debt definition. The DCF's lease debt weighting and forecast lease
-  reinvestment treatment are not fully matched.
+  LVMH's reported net-debt definition. Future lease originations are not forecast because
+  the workbook has no reliable lease-addition assumption.
 - The verified diluted weighted-average share count is not a point-in-time count.
 - Forecasts, scenario adjustments, and simulation ranges are illustrative assumptions,
   not reported data or issuer guidance. 2026 interim results are not incorporated.
 
 ## Quality assurance
 
-Automated checks passed: **{checks_passed}/{len(validation)}**. Detailed formula-level
-inventory, official-source comparisons, model checks, and cached-value availability are
-in `outputs/`.
+Executed validation checks: **{checks_passed}/{len(validation)} passed**.
+
+{validation_category_markdown}
+
+Source comparisons and arithmetic reconciliations are tracked separately. Economic
+assumptions and model limitations are listed in `outputs/economic_model_review.csv`.
+Workbook formulas, source checks, and cash/lease roll-forwards are recorded in `outputs/`.
 """
     (ROOT / "reports" / "equity_research_report.md").write_text(report, encoding="utf-8")
 
@@ -650,7 +696,17 @@ def build() -> dict[str, Any]:
                 }
             )
     segments = pd.DataFrame(segment_records).sort_values(["year", "segment"])
-    segments["yoy_growth"] = segments.groupby("segment")["revenue_eur_m"].pct_change()
+    segment_groups = segments.groupby("segment", sort=False)
+    prior_segment_year = segment_groups["year"].shift(1)
+    prior_segment_revenue = segment_groups["revenue_eur_m"].shift(1)
+    valid_segment_comparisons = (
+        (segments["year"] - prior_segment_year == 1) & (prior_segment_revenue > 0)
+    )
+    segments["yoy_growth"] = np.where(
+        valid_segment_comparisons,
+        segments["revenue_eur_m"] / prior_segment_revenue - 1,
+        np.nan,
+    )
     source_verification_records: list[dict[str, Any]] = []
     historical_source_labels = {
         "revenue_eur_m": ("Revenue", "printed pp. 6–7", ""),
@@ -701,6 +757,7 @@ def build() -> dict[str, Any]:
         reference: str,
         notes: str = "",
         status_override: str | None = None,
+        source_url: str = OFFICIAL_FINANCIAL_DOCUMENTS_URL,
     ) -> None:
         difference = (
             None
@@ -723,7 +780,7 @@ def build() -> dict[str, Any]:
                 "difference": difference,
                 "status": status,
                 "official_reference": reference,
-                "source_url": OFFICIAL_FINANCIAL_DOCUMENTS_URL,
+                "source_url": source_url,
                 "notes": notes,
             }
         )
@@ -739,6 +796,27 @@ def build() -> dict[str, Any]:
                 reference=reference,
                 notes=notes,
             )
+
+    for year in (2024, 2025):
+        prior_year = year - 1
+        actual_growth = (
+            historical.loc[historical.year == year, "revenue_eur_m"].iloc[0]
+            / historical.loc[historical.year == prior_year, "revenue_eur_m"].iloc[0]
+            - 1
+        )
+        official_growth = (
+            official_annual_values[year]["revenue_eur_m"]
+            / official_annual_values[prior_year]["revenue_eur_m"]
+            - 1
+        )
+        add_source_verification(
+            year=year,
+            metric="Reported revenue growth calculated from official revenue",
+            workbook_value=float(actual_growth),
+            official_value=float(official_growth),
+            reference="printed pp. 6–7; 2025 results release",
+            notes="Calculated from official reported revenues; the results release rounds reported growth to whole percentages.",
+        )
 
     official_segment_values = {
         2024: {
@@ -834,6 +912,8 @@ def build() -> dict[str, Any]:
     forecast_ws = value_book["Income Statement"]
     wc_ws = value_book["Working Capital"]
     dcf_ws = value_book["DCF Valuation"]
+    balance_sheet_ws = value_book["Balance Sheet"]
+    cash_flow_ws = value_book["Cash Flow Statement"]
     forecast_records = []
     for year in range(2026, 2031):
         forecast_records.append(
@@ -858,6 +938,12 @@ def build() -> dict[str, Any]:
                     value_book["Debt Schedule"],
                     "net financial debt (reported / forecast proxy)",
                 )[year],
+                "cash_eur_m": _series(balance_sheet_ws, "Cash and Cash Equivalents")[year],
+                "gross_financial_debt_eur_m": _series(balance_sheet_ws, "Gross Financial Debt")[year],
+                "lease_liabilities_eur_m": _series(balance_sheet_ws, "Lease Liabilities")[year],
+                "lease_liability_repayments_eur_m": _series(
+                    cash_flow_ws, "Lease Liability Repayments (financing cash flow)"
+                )[year],
             }
         )
     forecast = pd.DataFrame(forecast_records)
@@ -881,6 +967,7 @@ def build() -> dict[str, Any]:
                 {"year": year, "ratio": "gross_profit_margin", "value": row["gross_profit_eur_m"] / row["revenue_eur_m"]},
                 {"year": year, "ratio": "recurring_operating_margin", "value": row["recurring_operating_profit_eur_m"] / row["revenue_eur_m"]},
                 {"year": year, "ratio": "net_profit_margin", "value": row["net_profit_eur_m"] / row["revenue_eur_m"]},
+                {"year": year, "ratio": "net_profit_group_share_margin", "value": row["net_profit_group_share_eur_m"] / row["revenue_eur_m"]},
                 {"year": year, "ratio": "operating_fcf_margin", "value": row["operating_free_cash_flow_eur_m"] / row["revenue_eur_m"]},
                 {"year": year, "ratio": "net_debt_to_equity", "value": row["net_financial_debt_eur_m"] / row["total_equity_eur_m"]},
             ]
@@ -897,6 +984,7 @@ def build() -> dict[str, Any]:
                 {"year": row["year"], "ratio": "gross_profit_margin", "value": row["gross_profit_eur_m"] / row["revenue_eur_m"]},
                 {"year": row["year"], "ratio": "recurring_operating_margin", "value": row["recurring_operating_profit_eur_m"] / row["revenue_eur_m"]},
                 {"year": row["year"], "ratio": "net_profit_margin", "value": row["net_profit_eur_m"] / row["revenue_eur_m"]},
+                {"year": row["year"], "ratio": "net_profit_group_share_margin", "value": row["net_profit_group_share_eur_m"] / row["revenue_eur_m"]},
             ]
         )
     wc_metric_labels = {
@@ -937,6 +1025,7 @@ def build() -> dict[str, Any]:
         "tax_rate": _value(wacc_ws, "Tax Rate"),
         "equity_value_eur_m": _value(wacc_ws, "Illustrative Market Equity Value (EUR M)"),
         "gross_debt_eur_m": _value(wacc_ws, "Gross Financial Debt (EUR M)"),
+        "lease_debt_eur_m": _value(wacc_ws, "Lease Liabilities included in WACC (EUR M)"),
         "terminal_growth": _value(wacc_ws, "Terminal Growth Rate"),
         "cost_of_equity": _value(wacc_ws, "Cost of Equity"),
         "after_tax_cost_of_debt": _value(wacc_ws, "After-Tax Cost of Debt"),
@@ -948,6 +1037,14 @@ def build() -> dict[str, Any]:
         official_value=20343.0,
         reference="printed p. 24",
         notes="EUR 12,418m long-term plus EUR 7,925m short-term borrowings.",
+    )
+    add_source_verification(
+        year=2025,
+        metric="Lease liabilities included in WACC",
+        workbook_value=float(wacc_inputs["lease_debt_eur_m"]),
+        official_value=float(official_lease_liabilities[2025]),
+        reference="printed p. 24",
+        notes="Non-current and current IFRS 16 lease liabilities; same illustrative debt cost is applied in WACC.",
     )
     for key, label in (
         ("risk_free_rate", "Risk-free rate"),
@@ -962,18 +1059,20 @@ def build() -> dict[str, Any]:
             metric=label,
             workbook_value=float(wacc_inputs[key]),
             official_value=None,
-            reference="Not disclosed as a valuation input in the official financial statements",
+            reference="Workbook WACC assumption; no external market source provided",
             notes="Workbook assumption; market-source, observation date, or issuer guidance is not provided.",
             status_override="illustrative; not independently verifiable",
+            source_url="",
         )
     add_source_verification(
         year="Forecast",
         metric="Forecast tax rate",
         workbook_value=float(wacc_inputs["tax_rate"]),
         official_value=None,
-        reference="Not an issuer forecast in the official financial statements",
+        reference="Workbook forecast assumption; not issuer guidance",
         notes="The workbook applies a 28% forecast tax assumption.",
         status_override="illustrative; not independently verifiable",
+        source_url="",
     )
     add_source_verification(
         year=2025,
@@ -993,6 +1092,8 @@ def build() -> dict[str, Any]:
         wacc_inputs["tax_rate"],
         wacc_inputs["equity_value_eur_m"],
         wacc_inputs["gross_debt_eur_m"],
+        wacc_inputs["lease_debt_eur_m"],
+        wacc_inputs["pre_tax_cost_of_debt"],
     )
     claims_labels = (
         "Net Financial Debt",
@@ -1020,19 +1121,50 @@ def build() -> dict[str, Any]:
         "equity_value": valuation.equity_value,
         "value_per_share": valuation.value_per_share,
     }
-    assumptions = pd.DataFrame(
-        [{"assumption": name, "value": float(value)} for name, value in wacc_inputs.items()]
-        + [
-            {"assumption": "net_debt_and_other_claims_eur_m", "value": claims},
-            {"assumption": "diluted_shares_m", "value": diluted_shares},
-            {"assumption": "python_wacc", "value": wacc},
-            {"assumption": "python_terminal_value_eur_m", "value": valuation.terminal_value},
-            {"assumption": "python_enterprise_value_eur_m", "value": valuation.enterprise_value},
-            {"assumption": "python_equity_value_eur_m", "value": valuation.equity_value},
-            {"assumption": "python_value_per_share_eur", "value": valuation.value_per_share},
-        ]
-    )
-    assumptions["data_status"] = "illustrative_assumption"
+    assumption_sources = {
+        "risk_free_rate": ("Illustrative workbook input; no dated market source", ""),
+        "equity_risk_premium": ("Illustrative workbook input; no dated market source", ""),
+        "beta": ("Illustrative workbook input; no dated market source", ""),
+        "pre_tax_cost_of_debt": ("Illustrative workbook input; no dated market source", ""),
+        "tax_rate": ("Illustrative forecast assumption", ""),
+        "equity_value_eur_m": ("Illustrative workbook input; no dated market source", ""),
+        "gross_debt_eur_m": (OFFICIAL_FINANCIAL_DOCUMENTS_URL, "2025-12-31"),
+        "lease_debt_eur_m": (OFFICIAL_FINANCIAL_DOCUMENTS_URL, "2025-12-31"),
+        "terminal_growth": ("Illustrative workbook input; no dated market source", ""),
+        "cost_of_equity": ("Derived from illustrative CAPM inputs", ""),
+        "after_tax_cost_of_debt": ("Derived from illustrative debt cost and tax inputs", ""),
+    }
+    assumption_records = []
+    for name, value in wacc_inputs.items():
+        source, observation_date = assumption_sources[name]
+        assumption_records.append(
+            {
+                "assumption": name,
+                "value": float(value),
+                "data_status": "illustrative_assumption" if "Illustrative" in source else "reported_or_derived",
+                "source": source,
+                "observation_date": observation_date,
+            }
+        )
+    for name, value in {
+        "net_debt_and_other_claims_eur_m": claims,
+        "diluted_shares_m": diluted_shares,
+        "python_wacc": wacc,
+        "python_terminal_value_eur_m": valuation.terminal_value,
+        "python_enterprise_value_eur_m": valuation.enterprise_value,
+        "python_equity_value_eur_m": valuation.equity_value,
+        "python_value_per_share_eur": valuation.value_per_share,
+    }.items():
+        assumption_records.append(
+            {
+                "assumption": name,
+                "value": float(value),
+                "data_status": "derived_model_output",
+                "source": "Calculated from workbook inputs and Python model",
+                "observation_date": "2025-12-31",
+            }
+        )
+    assumptions = pd.DataFrame(assumption_records)
 
     scenario_ws = value_book["Scenario Analysis"]
     scenario_fcff = _scenario_section(scenario_ws, "FCFF Forecast")
@@ -1074,24 +1206,26 @@ def build() -> dict[str, Any]:
     da_rates = np.array([assumptions_ws.cell(da_row, col).value for col in forecast_columns], dtype=float)
     capex_rates = np.array([assumptions_ws.cell(capex_row, col).value for col in forecast_columns], dtype=float)
     wc_ratios = np.array([_series(wc_ws, "Working Capital / Revenue")[year] for year in range(2026, 2031)])
+    monte_carlo_inputs = {
+        "starting_revenue": float(_series(hist_ws, "Revenue")[2025]),
+        "starting_working_capital": float(_series(wc_ws, "Operating Working Capital")[2025]),
+        "base_growth": growth,
+        "recurring_margins": recurring_margins,
+        "other_operating_expense_rates": other_expense_rates,
+        "tax_rate": float(_value(assumptions_ws, "Effective Tax Rate")),
+        "da_rates": da_rates,
+        "capex_rates": capex_rates,
+        "working_capital_revenue_ratios": wc_ratios,
+        "claims": claims,
+        "diluted_shares_m": diluted_shares,
+        "base_wacc": wacc,
+        "base_terminal_growth": float(wacc_inputs["terminal_growth"]),
+        "iterations": 10_000,
+        "seed": 42,
+    }
     simulations = pd.DataFrame(
-        run_monte_carlo(
-            starting_revenue=float(_series(hist_ws, "Revenue")[2025]),
-            starting_working_capital=float(_series(wc_ws, "Operating Working Capital")[2025]),
-            base_growth=growth,
-            recurring_margins=recurring_margins,
-            other_operating_expense_rates=other_expense_rates,
-            tax_rate=float(_value(assumptions_ws, "Effective Tax Rate")),
-            da_rates=da_rates,
-            capex_rates=capex_rates,
-            working_capital_revenue_ratios=wc_ratios,
-            claims=claims,
-            diluted_shares_m=diluted_shares,
-            base_wacc=wacc,
-            base_terminal_growth=float(wacc_inputs["terminal_growth"]),
-            iterations=10_000,
-            seed=42,
-        )
+        run_monte_carlo(**monte_carlo_inputs, shock_structure="persistent")
+        + run_monte_carlo(**monte_carlo_inputs, shock_structure="annual_independent")
     )
     simulations["data_status"] = "illustrative_simulation"
 
@@ -1146,11 +1280,11 @@ def build() -> dict[str, Any]:
         },
         {
             "severity": "assumption_limitation",
-            "finding": "Market-derived WACC inputs, illustrative equity value, and terminal growth are not substantiated by LVMH's financial statements. The DCF deducts lease liabilities, while lease debt weighting and forecast lease reinvestment are not fully matched.",
+            "finding": "Market-derived WACC inputs, illustrative equity value, and terminal growth have no reliable dated market source and remain illustrative. Lease liabilities are included in WACC weights and deducted once in the equity bridge; lease principal is excluded from FCFF and future lease additions are not forecast.",
         },
         {
             "severity": "forecast_limitation",
-            "finding": "The simplified forecast holds gross debt and other liabilities constant and assumes 50% dividend payout and no other asset movements, mechanically producing substantial cash accumulation.",
+            "finding": "The simplified forecast holds gross debt and other liabilities constant, assumes 50% dividend payout, and has no other asset movements; forecast cash accumulation is mechanically sensitive to these assumptions.",
         },
         {
             "severity": "forecast_limitation",
@@ -1173,7 +1307,17 @@ def build() -> dict[str, Any]:
                 float(actual), float(expected), rel_tol=0, abs_tol=tolerance
             )
         validation_records.append(
-            {"check": name, "actual": actual, "expected": expected, "passed": passed}
+            {
+                "check": name,
+                "actual": actual,
+                "expected": expected,
+                "passed": passed,
+                "category": (
+                    "source_verification"
+                    if name.startswith("Official source comparison:")
+                    else "arithmetic_reconciliation"
+                ),
+            }
         )
 
     for row in official_source_verification.loc[
@@ -1304,6 +1448,76 @@ def build() -> dict[str, Any]:
     check("No broken formula references", audit_summary["formula_reference_errors"], 0)
     for year, value in _series(value_book["Balance Sheet"], "Balance Sheet Check").items():
         check(f"{year} balance sheet balances", value, 0, 1e-6)
+    debt_schedule = value_book["Debt Schedule"]
+    lease_opening = _series(debt_schedule, "Opening Lease Liabilities")
+    lease_repayments = _series(debt_schedule, "Lease Liability Repayments")
+    lease_additions = _series(debt_schedule, "Lease Additions and Other Movements")
+    lease_closing = _series(debt_schedule, "Closing Lease Liabilities")
+    cash_flow_statement = value_book["Cash Flow Statement"]
+    cash_opening = _series(cash_flow_statement, "Opening Cash Balance")
+    cash_change = _series(cash_flow_statement, "Net Change in Cash")
+    cash_closing = _series(cash_flow_statement, "Closing Cash Balance")
+    cash_after_capex = _series(cash_flow_statement, "Cash Flow After Operating Investment")
+    dividends = _series(cash_flow_statement, "Dividend Distributions")
+    debt_issuance = _series(cash_flow_statement, "Net Debt Issuance / Repayment")
+    cash_lease_repayments = _series(
+        cash_flow_statement, "Lease Liability Repayments (financing cash flow)"
+    )
+    reported_lease_balance = _series(value_book["Balance Sheet"], "Lease Liabilities")
+    reported_cash_balance = _series(value_book["Balance Sheet"], "Cash and Cash Equivalents")
+    forecast_gross_debt = _series(value_book["Balance Sheet"], "Gross Financial Debt")
+    forecast_net_debt = _series(debt_schedule, "net financial debt (reported / forecast proxy)")
+    for year in range(2026, 2031):
+        check(
+            f"{year} lease liability roll-forward",
+            lease_closing[year],
+            lease_opening[year] + lease_repayments[year] + lease_additions[year],
+            0.01,
+        )
+        check(
+            f"{year} balance sheet lease liabilities",
+            reported_lease_balance[year],
+            lease_closing[year],
+            0.01,
+        )
+        check(
+            f"{year} lease repayment cash-flow link",
+            cash_lease_repayments[year],
+            lease_repayments[year],
+            0.01,
+        )
+        check(
+            f"{year} cash flow movement",
+            cash_change[year],
+            cash_after_capex[year]
+            - dividends[year]
+            + debt_issuance[year]
+            + cash_lease_repayments[year],
+            0.01,
+        )
+        check(
+            f"{year} cash balance roll-forward",
+            cash_closing[year],
+            cash_opening[year] + cash_change[year],
+            0.01,
+        )
+        check(
+            f"{year} balance-sheet cash link",
+            reported_cash_balance[year],
+            cash_closing[year],
+            0.01,
+        )
+        check(
+            f"{year} forecast net-debt proxy",
+            forecast_net_debt[year],
+            forecast_gross_debt[year] - reported_cash_balance[year],
+            0.01,
+        )
+        check(
+            f"{year} lease repayment is not greater than opening lease debt",
+            abs(lease_repayments[year]) <= lease_opening[year],
+            True,
+        )
     for row in sensitivity.to_dict("records"):
         check(
             f"Python versus Excel sensitivity: WACC {row['wacc']:.1%}, growth {row['terminal_growth']:.1%}",
@@ -1311,9 +1525,57 @@ def build() -> dict[str, Any]:
             row["excel_value_per_share_eur"],
             1e-6,
         )
-    check("Monte Carlo simulation count", len(simulations), 10_000)
+    check("Monte Carlo simulation count", len(simulations), 20_000)
+    for structure in ("persistent", "annual_independent"):
+        check(
+            f"Monte Carlo {structure} simulation count",
+            int((simulations["shock_structure"] == structure).sum()),
+            10_000,
+        )
     check("Monte Carlo values are finite", bool(np.isfinite(simulations["value_per_share_eur"]).all()), True)
     validation = pd.DataFrame(validation_records)
+    validation_summary = (
+        validation.groupby("category", as_index=False)
+        .agg(checks=("passed", "size"), passed=("passed", "sum"))
+    )
+    validation_summary["failed"] = validation_summary["checks"] - validation_summary["passed"]
+    validation_summary["status"] = np.where(
+        validation_summary["failed"] == 0, "passed", "review_required"
+    )
+    economic_model_review = pd.DataFrame(
+        [
+            {
+                "topic": "Market-derived WACC assumptions",
+                "assessment": "Illustrative only; no reliable dated market source was available.",
+                "status": "disclosed_limitation",
+            },
+            {
+                "topic": "IFRS 16 lease treatment",
+                "assessment": "Lease debt is included in WACC weights and deducted once in the equity bridge. Lease principal is financing cash flow.",
+                "status": "aligned_with_simplified_forecast",
+            },
+            {
+                "topic": "Forecast lease additions",
+                "assessment": "No lease originations or remeasurements are forecast; annual principal repayment is held at the 2025 reported amount.",
+                "status": "disclosed_limitation",
+            },
+            {
+                "topic": "D&A forecast",
+                "assessment": "The historical add-back combines D&A and provisions with right-of-use depreciation; forecast ratio remains illustrative.",
+                "status": "disclosed_limitation",
+            },
+            {
+                "topic": "Forecast net financial debt",
+                "assessment": "Gross debt less cash proxy; excludes financial assets and derivatives in LVMH's reported definition.",
+                "status": "disclosed_limitation",
+            },
+            {
+                "topic": "Share-count denominator",
+                "assessment": "Official 2025 diluted weighted-average shares used as a proxy, not a point-in-time diluted count.",
+                "status": "disclosed_limitation",
+            },
+        ]
+    )
 
     _save_csv(historical, ROOT / "data" / "historical_financials.csv")
     _save_csv(segments, ROOT / "data" / "segment_revenue.csv")
@@ -1329,6 +1591,19 @@ def build() -> dict[str, Any]:
         ROOT / "outputs" / "official_source_verification.csv",
     )
     _save_csv(validation, ROOT / "outputs" / "model_validation.csv")
+    _save_csv(validation_summary, ROOT / "outputs" / "validation_summary.csv")
+    _save_csv(economic_model_review, ROOT / "outputs" / "economic_model_review.csv")
+    monte_carlo_summary = (
+        simulations.groupby("shock_structure", as_index=False)
+        .agg(
+            iterations=("value_per_share_eur", "count"),
+            mean_eur_per_share=("value_per_share_eur", "mean"),
+            median_eur_per_share=("value_per_share_eur", "median"),
+            p05_eur_per_share=("value_per_share_eur", lambda values: values.quantile(0.05)),
+            p95_eur_per_share=("value_per_share_eur", lambda values: values.quantile(0.95)),
+        )
+    )
+    _save_csv(monte_carlo_summary, ROOT / "outputs" / "monte_carlo_summary.csv")
 
     _make_database(
         ROOT / "data" / "lvmh_financials.sqlite",
@@ -1365,7 +1640,15 @@ def build() -> dict[str, Any]:
         "equity_value_eur_m": valuation.equity_value,
         "value_per_share_eur": valuation.value_per_share,
         "monte_carlo_count": len(simulations),
-        "monte_carlo_median_eur_per_share": float(simulations.value_per_share_eur.median()),
+        "monte_carlo_summary": {
+            str(structure): {
+                "iterations": int(len(group)),
+                "p05_eur_per_share": float(group.value_per_share_eur.quantile(0.05)),
+                "median_eur_per_share": float(group.value_per_share_eur.median()),
+                "p95_eur_per_share": float(group.value_per_share_eur.quantile(0.95)),
+            }
+            for structure, group in simulations.groupby("shock_structure")
+        },
     }
     (ROOT / "outputs" / "workbook_audit.json").write_text(
         json.dumps(audit_summary, indent=2), encoding="utf-8"

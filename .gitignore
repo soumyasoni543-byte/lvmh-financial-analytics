@@ -14,6 +14,5 @@ venv/
 *.pem
 *.key
 Thumbs.db
-LVMH_Reviewed_Financial_Model.xlsx
 outputs/formula_audit.csv
 outputs/workbook_cell_inventory.csv

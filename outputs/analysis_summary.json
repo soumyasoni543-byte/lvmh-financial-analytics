@@ -1,7 +1,7 @@
 {
   "workbook_audit": {
     "worksheet_count": 17,
-    "formula_count": 817,
+    "formula_count": 862,
     "formulas_missing_cached_value": 0,
     "cached_formula_errors": 0,
     "formula_reference_errors": 0,
@@ -40,7 +40,7 @@
       },
       {
         "sheet": "Debt Schedule",
-        "formula_count": 51
+        "formula_count": 68
       },
       {
         "sheet": "Balance Sheet",
@@ -48,11 +48,11 @@
       },
       {
         "sheet": "Cash Flow Statement",
-        "formula_count": 70
+        "formula_count": 77
       },
       {
         "sheet": "WACC",
-        "formula_count": 9
+        "formula_count": 10
       },
       {
         "sheet": "DCF Valuation",
@@ -68,7 +68,7 @@
       },
       {
         "sheet": "Model Checks",
-        "formula_count": 17
+        "formula_count": 37
       },
       {
         "sheet": "Sources and Notes",
@@ -77,7 +77,7 @@
     ],
     "official_source_verification": {
       "source_url": "https://lvmh-com.cdn.prismic.io/lvmh-com/aXjqHgIvOtkhB_8I_Financialdocuments-December31%2C2025.pdf",
-      "numeric_comparisons_passed": 45,
+      "numeric_comparisons_passed": 48,
       "numeric_comparisons_failed": 0,
       "not_in_workbook": 2,
       "unverified_assumptions": 7
@@ -128,11 +128,11 @@
       },
       {
         "severity": "assumption_limitation",
-        "finding": "Market-derived WACC inputs, illustrative equity value, and terminal growth are not substantiated by LVMH's financial statements. The DCF deducts lease liabilities, while lease debt weighting and forecast lease reinvestment are not fully matched."
+        "finding": "Market-derived WACC inputs, illustrative equity value, and terminal growth have no reliable dated market source and remain illustrative. Lease liabilities are included in WACC weights and deducted once in the equity bridge; lease principal is excluded from FCFF and future lease additions are not forecast."
       },
       {
         "severity": "forecast_limitation",
-        "finding": "The simplified forecast holds gross debt and other liabilities constant and assumes 50% dividend payout and no other asset movements, mechanically producing substantial cash accumulation."
+        "finding": "The simplified forecast holds gross debt and other liabilities constant, assumes 50% dividend payout, and has no other asset movements; forecast cash accumulation is mechanically sensitive to these assumptions."
       },
       {
         "severity": "forecast_limitation",
@@ -140,13 +140,26 @@
       }
     ]
   },
-  "validation_passed": 169,
-  "validation_total": 169,
+  "validation_passed": 214,
+  "validation_total": 214,
   "validation_failures": [],
-  "wacc": 0.08050011873804759,
-  "enterprise_value_eur_m": 275141.23063227034,
-  "equity_value_eur_m": 244458.23063227034,
-  "value_per_share_eur": 490.9035228718947,
-  "monte_carlo_count": 10000,
-  "monte_carlo_median_eur_per_share": 470.48102674432823
+  "wacc": 0.07740682984065568,
+  "enterprise_value_eur_m": 291658.04649225745,
+  "equity_value_eur_m": 260975.04649225745,
+  "value_per_share_eur": 524.0714103728513,
+  "monte_carlo_count": 20000,
+  "monte_carlo_summary": {
+    "annual_independent": {
+      "iterations": 10000,
+      "p05_eur_per_share": 420.4086928626581,
+      "median_eur_per_share": 501.16451316078684,
+      "p95_eur_per_share": 606.2154169347702
+    },
+    "persistent": {
+      "iterations": 10000,
+      "p05_eur_per_share": 416.6240579107201,
+      "median_eur_per_share": 501.5454117638211,
+      "p95_eur_per_share": 612.6258931456263
+    }
+  }
 }

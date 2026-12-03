@@ -14,7 +14,7 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from models.dcf import calculate_dcf  # noqa: E402
+from models.dcf import calculate_dcf, build_sensitivity_table  # noqa: E402
 
 NAVY = "#13263F"
 BLUE = "#46617F"
@@ -183,7 +183,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.caption(
-    "Valuation basis: 31 December 2025 | EUR millions unless stated otherwise | "
+    "Valuation date: 31 December 2025 | EUR millions unless stated otherwise | "
     "Forecasts and valuation assumptions are illustrative, not company guidance."
 )
 
@@ -231,6 +231,7 @@ with overview:
         "Net financial debt",
         format_eur_m(latest.net_financial_debt_eur_m),
         format_eur_m(latest.net_financial_debt_eur_m - prior.net_financial_debt_eur_m),
+        delta_color="inverse",
     )
     kpis[4].metric("Illustrative DCF/share", f"EUR {base_valuation.value_per_share:,.2f}")
 
@@ -347,7 +348,7 @@ with performance:
 with segment_tab:
     st.subheader("Business-group revenue")
     st.caption(
-        "Actuals are official-source checked for 2024-2025. Forecasts are derived from "
+        "Actuals for 2024-2025 are checked to LVMH's 2025 Financial Documents. Forecasts are derived from "
         "model growth assumptions. The official label for Other Activities includes eliminations."
     )
     available_years = sorted(segments["year"].astype(int).unique().tolist())
@@ -493,32 +494,20 @@ with valuation_tab:
     st.caption(
         "The equity bridge deducts net debt, minority interests, "
         "minority purchase commitments, and lease liabilities. WACC and long-run growth "
-        "are illustrative model assumptions."
+        "are illustrative assumptions. Valuation date: 31 December 2025. The 2025 diluted "
+        "weighted-average share count is a proxy, not a point-in-time count. Source: "
+        "LVMH 2025 Financial Documents, pp. 18, 22, 24."
     )
 
     wacc_grid = np.linspace(max(terminal_growth + 0.005, wacc - 0.015), wacc + 0.015, 7)
     growth_grid = np.linspace(max(0.0, terminal_growth - 0.01), min(0.045, terminal_growth + 0.01), 7)
-    sensitivity_rows = []
-    z_values = []
-    for selected_wacc in wacc_grid:
-        row_values = []
-        for selected_growth in growth_grid:
-            result = calculate_dcf(
-                fcff,
-                float(selected_wacc),
-                float(selected_growth),
-                claims,
-                shares,
-            )
-            row_values.append(result.value_per_share)
-            sensitivity_rows.append(
-                {
-                    "wacc": selected_wacc,
-                    "terminal_growth": selected_growth,
-                    "value_per_share_eur": result.value_per_share,
-                }
-            )
-        z_values.append(row_values)
+    sensitivity_rows = build_sensitivity_table(
+        fcff, wacc_grid, growth_grid, claims, shares
+    )
+    sensitivity_frame = pd.DataFrame(sensitivity_rows)
+    z_values = sensitivity_frame["value_per_share_eur"].to_numpy().reshape(
+        len(wacc_grid), len(growth_grid)
+    )
     heatmap = go.Figure(
         data=go.Heatmap(
             z=z_values,
@@ -555,9 +544,10 @@ with valuation_tab:
             }
         )
         st.warning(
-            "The issuer's financial statements do not validate the model's market "
-            "assumptions. Share count is a weighted average, and the lease treatment "
-            "is not fully matched between WACC, FCFF and the equity bridge."
+            "Market-derived inputs remain illustrative and have no reliable dated source. "
+            "Lease liabilities are included in WACC weights and deducted once in the "
+            "equity bridge; lease principal is excluded from FCFF. Forecast lease "
+            "additions are zero and annual principal is held at the FY2025 reported amount."
         )
 
 with risk_tab:
@@ -579,30 +569,55 @@ with risk_tab:
     scenario_chart.update_layout(title="Illustrative scenario value per share")
     st.plotly_chart(style_figure(scenario_chart), width="stretch")
     st.dataframe(scenarios, width="stretch", hide_index=True)
+    st.caption(
+        "Illustrative scenarios as of 31 December 2025. Forecast assumptions are from "
+        "the workbook and are not LVMH guidance. Reported base-period financials were "
+        "checked against LVMH's 2025 Financial Documents."
+    )
 
     st.subheader("Monte Carlo valuation range")
     st.caption(
-        "10,000 seeded simulations sample model-bounded assumptions. This is a "
-        "sensitivity distribution, not an empirically calibrated probability forecast."
+        "10,000 draws per structure, seed 42. Persistent shocks apply one growth and "
+        "margin adjustment across all forecast years. Annual independent shocks redraw "
+        "both by year. Independent triangular inputs: growth adjustment -2% to +2% "
+        "(mode 0%), margin adjustment -3% to +2% (mode 0%), WACC base ±1% (mode base), "
+        "and terminal growth 1.5% to 3.0% (mode 2.5%). These are assumption sensitivities, "
+        "not empirically calibrated probabilities. Valuation date: 31 December 2025."
     )
     distribution = px.histogram(
         simulations,
         x="value_per_share_eur",
         nbins=50,
-        color_discrete_sequence=[NAVY],
+        color="shock_structure",
+        barmode="overlay",
+        opacity=0.55,
+        color_discrete_map={"persistent": NAVY, "annual_independent": CHAMPAGNE},
     )
-    distribution.add_vline(
-        x=float(simulations["value_per_share_eur"].median()),
-        line_color=CHAMPAGNE,
-        line_width=3,
+    for structure, color in (("persistent", NAVY), ("annual_independent", CHAMPAGNE)):
+        median = simulations.loc[
+            simulations["shock_structure"] == structure, "value_per_share_eur"
+        ].median()
+        distribution.add_vline(x=float(median), line_color=color, line_width=2)
+    distribution.update_layout(
+        title="Simulated DCF value per share by shock structure",
+        xaxis_title="EUR/share",
     )
-    distribution.update_layout(title="Simulated DCF value per share", xaxis_title="EUR/share")
     st.plotly_chart(style_figure(distribution), width="stretch")
-    quantiles = simulations["value_per_share_eur"].quantile([0.05, 0.5, 0.95])
-    percentile_cards = st.columns(3)
-    percentile_cards[0].metric("5th percentile", f"EUR {quantiles.loc[0.05]:,.2f}")
-    percentile_cards[1].metric("Median", f"EUR {quantiles.loc[0.5]:,.2f}")
-    percentile_cards[2].metric("95th percentile", f"EUR {quantiles.loc[0.95]:,.2f}")
+    summary = simulations.groupby("shock_structure")["value_per_share_eur"].agg(
+        iterations="count",
+        p05=lambda values: values.quantile(0.05),
+        median="median",
+        p95=lambda values: values.quantile(0.95),
+    ).reset_index()
+    summary = summary.rename(
+        columns={
+            "shock_structure": "Operating shock structure",
+            "p05": "5th percentile EUR/share",
+            "median": "Median EUR/share",
+            "p95": "95th percentile EUR/share",
+        }
+    )
+    st.dataframe(summary, width="stretch", hide_index=True)
 
 with downloads:
     st.subheader("Download analysis")

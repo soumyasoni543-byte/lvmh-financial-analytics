@@ -32,6 +32,15 @@ def test_generated_dataset_database_is_sufficient_for_dashboard():
         assert connection.execute(
             "SELECT COUNT(*) FROM financial_forecasts"
         ).fetchone()[0] == 5
+        counts = dict(
+            connection.execute(
+                "SELECT shock_structure, COUNT(*) FROM monte_carlo_results GROUP BY shock_structure"
+            ).fetchall()
+        )
+        assert counts == {"persistent": 10_000, "annual_independent": 10_000}
         assert connection.execute(
-            "SELECT COUNT(*) FROM monte_carlo_results"
-        ).fetchone()[0] == 10_000
+            "SELECT COUNT(*) FROM financial_forecasts WHERE data_status != 'illustrative_forecast'"
+        ).fetchone()[0] == 0
+        assert connection.execute(
+            "SELECT COUNT(*) FROM financial_forecasts WHERE cash_eur_m IS NULL OR lease_liabilities_eur_m IS NULL"
+        ).fetchone()[0] == 0

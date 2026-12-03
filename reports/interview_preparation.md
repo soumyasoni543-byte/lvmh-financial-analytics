@@ -110,7 +110,8 @@ Recurring operating margin = recurring operating profit / revenue
 **Net margin**
 
 ```text
-Net margin = net profit / revenue
+Net profit margin before non-controlling interests = net profit / revenue
+Net profit attributable to the Group margin = Group-share net profit / revenue
 ```
 
 The workbook distinguishes recurring operating profit from operating profit (EBIT);
